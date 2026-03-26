@@ -1,0 +1,122 @@
+// CLI tool: parse --flag and --key=value arguments from args()
+
+// Extract value from "--key=value", returns "" if not a key=value flag
+flag_value(arg:S) S {
+  if !arg.starts_with("--") { return "" }
+  inner = arg.substring(2 arg.len())
+  idx   = inner.index_of("=")
+  idx < 0 ? "" : inner.substring(idx + 1 inner.len())
+}
+
+// Extract key from "--key=value" or "--flag", returns "" if not a flag
+flag_key(arg:S) S {
+  if !arg.starts_with("--") { return "" }
+  inner = arg.substring(2 arg.len())
+  idx   = inner.index_of("=")
+  idx < 0 ? inner : inner.substring(0 idx)
+}
+
+// Check if arg is a boolean flag (--flag with no =value)
+is_bool_flag(arg:S) B {
+  arg.starts_with("--") && arg.index_of("=") < 0
+}
+
+print_usage() I {
+  p("Usage: cli-tool [OPTIONS] [ARGS]")
+  p("")
+  p("Options:")
+  p("  --name=VALUE    set the name")
+  p("  --output=FILE   set output file")
+  p("  --count=N       set count")
+  p("  --verbose       enable verbose output")
+  p("  --dry-run       simulate without side effects")
+  p("  --help          show this help")
+  p("")
+  p("Examples:")
+  p("  cli-tool --name=Alice --count=5")
+  p("  cli-tool --verbose --output=out.txt file1.txt file2.txt")
+  0
+}
+
+main() I {
+  a = args()
+
+  // args() includes the program name at index 0
+  if a.len() <= 1 {
+    p("No arguments provided.")
+    p("")
+    print_usage()
+    return 0
+  }
+
+  // Check for --help early
+  i := 1
+  while i < a.len() {
+    if a.get(i) == "--help" {
+      print_usage()
+      return 0
+    }
+    i += 1
+  }
+
+  // Parse flags and positional args
+  nm      := ""
+  output  := ""
+  cnt     := 0
+  verbose := 0
+  dry_run := 0
+  pos_ct  := 0
+
+  p("Parsing " + str(a.len() - 1) + " argument(s)...")
+  p("")
+
+  i = 1
+  while i < a.len() {
+    arg = a.get(i)
+    if arg.starts_with("--") {
+      k = flag_key(arg)
+      v = flag_value(arg)
+      if k == "name"    { nm      = v }
+      else if k == "output"  { output  = v }
+      else if k == "count"   { cnt     = stoi(v) }
+      else if k == "verbose" { verbose = 1 }
+      else if k == "dry-run" { dry_run = 1 }
+      else {
+        p("Warning: unknown flag --" + k)
+      }
+    } else {
+      pos_ct += 1
+      p("  positional[" + str(pos_ct) + "]: " + arg)
+    }
+    i += 1
+  }
+
+  p("")
+  p("=== Parsed Options ===")
+  p("  --name    = " + (nm == "" ? "(not set)" : nm))
+  p("  --output  = " + (output == "" ? "(not set)" : output))
+  p("  --count   = " + str(cnt))
+  p("  --verbose = " + str(verbose))
+  p("  --dry-run = " + str(dry_run))
+  p("  positional args: " + str(pos_ct))
+
+  if verbose == 1 {
+    p("")
+    p("[verbose] All flags parsed successfully")
+    if dry_run == 1 { p("[verbose] Dry-run mode: no changes will be made") }
+  }
+
+  if nm != "" {
+    p("")
+    p("Hello, " + nm + "!")
+    if cnt > 0 {
+      p("Repeating " + str(cnt) + " time(s):")
+      rep := 0
+      while rep < cnt {
+        p("  " + str(rep + 1) + ": " + nm)
+        rep += 1
+      }
+    }
+  }
+  0
+}
