@@ -1,0 +1,40 @@
+main() I {
+  nums = [1 2 3 4 5 6 7 8 9 10]
+
+  evens = nums.filter(|x:I| B { x % 2 == 0 })
+  p("evens: " + evens.join(", "))
+
+  doubled = nums.map(|x:I| I { x * 2 })
+  p("doubled sum: " + str(doubled.sum()))
+
+  total = nums.reduce(0, |acc:I x:I| I { acc + x })
+  p("reduce sum: " + str(total))
+
+  product = [1 2 3 4 5].reduce(1, |acc:I x:I| I { acc * x })
+  p("5! via reduce: " + str(product))
+
+  a = [1 2 3]
+  b = [10 20 30]
+  pairs = a.zip(b)
+  t0 = pairs.get(0)
+  t1 = pairs.get(1)
+  t2 = pairs.get(2)
+  p("zip sums: " + str(t0.0+t0.1) + " " + str(t1.0+t1.1) + " " + str(t2.0+t2.1))
+
+  words = ["hello" "world" "sans"]
+  indexed = words.enumerate()
+  e0 = indexed.get(0)
+  e1 = indexed.get(1)
+  p("enumerate[0]: idx=" + str(e0.0) + " val=" + e0.1)
+  p("enumerate[1]: idx=" + str(e1.0) + " val=" + e1.1)
+
+  sorted = [5 2 8 1 9 3].sort
+  p("sorted: " + sorted.join(", "))
+
+  rev = [1 2 3 4 5].reverse
+  p("reversed: " + rev.join(", "))
+
+  sliced = nums.slice(2, 6)
+  p("slice(2,6): " + sliced.join(", "))
+  0
+}

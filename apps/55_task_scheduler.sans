@@ -1,0 +1,72 @@
+struct Task {
+  id       I,
+  name     S,
+  priority I,
+  done     B,
+}
+
+task_new(id:I name:S prio:I) Task = Task { id: id, name: name, priority: prio, done: false }
+
+insert_sorted(tasks:[Task] t:Task) {
+  tasks.push(t)
+  i := tasks.len() - 1
+  while i > 0 {
+    a = tasks.get(i)
+    b = tasks.get(i-1)
+    if a.priority > b.priority {
+      tasks.set(i b)
+      tasks.set(i-1 a)
+      i -= 1
+    } else {
+      i = 0
+    }
+  }
+  0
+}
+
+run_next(tasks:[Task]) O<Task> {
+  i := 0
+  while i < tasks.len() {
+    t = tasks.get(i)
+    if !t.done {
+      tasks.set(i Task { id: t.id, name: t.name, priority: t.priority, done: true })
+      return some(t)
+    }
+    i += 1
+  }
+  none()
+}
+
+show_queue(tasks:[Task]) {
+  tasks.each(|t:Task| I {
+    st = t.done ? "[done]" : "[pend]"
+    p("  {st} P{str(t.priority)} #{str(t.id)}: {t.name}")
+    0
+  })
+  0
+}
+
+main() I {
+  tasks = array<Task>()
+  insert_sorted(tasks task_new(1 "Send report" 2))
+  insert_sorted(tasks task_new(2 "Fix critical bug" 9))
+  insert_sorted(tasks task_new(3 "Update docs" 1))
+  insert_sorted(tasks task_new(4 "Deploy hotfix" 8))
+  insert_sorted(tasks task_new(5 "Code review" 5))
+  insert_sorted(tasks task_new(6 "Team standup" 7))
+  p("=== Task Queue (sorted by priority) ===")
+  show_queue(tasks)
+  p("=== Running tasks ===")
+  i := 0
+  while i < 3 {
+    t = run_next(tasks)
+    if t.is_some {
+      tv = t!
+      p("Ran: [{str(tv.priority)}] {tv.name}")
+    }
+    i += 1
+  }
+  p("=== Queue after 3 runs ===")
+  show_queue(tasks)
+  0
+}

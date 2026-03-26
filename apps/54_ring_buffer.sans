@@ -1,0 +1,46 @@
+// Ring buffer — fixed-capacity FIFO using a flat array
+// State: head/tail/size/cap as plain mutable vars; data as a flat array
+
+rb_full(size:I cap:I) B = size == cap
+rb_empty(size:I) B = size == 0
+
+main() I {
+  cap = 5
+  data = array<I>()
+  i := 0
+  while i < cap { data.push(0); i += 1 }
+  head := 0
+  tail := 0
+  size := 0
+
+  p("Push 1..6 into cap-5 buffer:")
+  i = 1
+  while i <= 6 {
+    full = rb_full(size cap)
+    if !full {
+      data.set(tail i)
+      tail = (tail + 1) % cap
+      size += 1
+    }
+    ok = !full
+    p("  push(" + str(i) + ") = " + str(ok))
+    i += 1
+  }
+  p("Size: " + str(size))
+  p("Peek: " + str(data.get(head)))
+  p("Drain:")
+  while !rb_empty(size) {
+    v = data.get(head)
+    head = (head + 1) % cap
+    size -= 1
+    p("  pop -> " + str(v))
+  }
+  p("Empty: " + str(rb_empty(size)))
+  if !rb_full(size cap) {
+    data.set(tail 99)
+    tail = (tail + 1) % cap
+    size += 1
+  }
+  p("After push 99, size: " + str(size))
+  0
+}

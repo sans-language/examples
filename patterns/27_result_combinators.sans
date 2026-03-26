@@ -1,0 +1,42 @@
+parse_int(s:S) R<I> {
+  s == "42" ? ok(42) :
+  s == "0"  ? ok(0)  :
+  err("not a number: " + s)
+}
+
+double_if_pos(x:I) R<I> {
+  x > 0 ? ok(x * 2) : err("not positive")
+}
+
+main() I {
+  r1 = ok(21).map(|x:I| I { x * 2 })
+  p("map ok(21)*2: " + str(r1!))
+
+  r2 = err("bad").map(|x:I| I { x * 2 })
+  p("map err propagates: " + str(r2.is_err()))
+
+  r3 = ok(5).and_then(|x:I| R<I> { double_if_pos(x) })
+  p("and_then ok(5): " + str(r3!))
+
+  r4 = ok(-3).and_then(|x:I| R<I> { double_if_pos(x) })
+  p("and_then negative err: " + str(r4.is_err()))
+
+  r5 = err("old_error").map_err(|e:S| S { "wrapped: " + e })
+  p("map_err: " + str(r5.is_err()))
+
+  r6 = err("fail").or_else(|e:S| R<I> { ok(99) })
+  p("or_else recovery: " + str(r6!))
+
+  r7 = ok(7).or_else(|e:S| R<I> { ok(99) })
+  p("or_else ok unchanged: " + str(r7!))
+
+  r8 = parse_int("42").and_then(|x:I| R<I> { double_if_pos(x) })
+  p("parse+double 42: " + str(r8!))
+
+  r9 = parse_int("abc").and_then(|x:I| R<I> { double_if_pos(x) })
+  p("parse+double abc err: " + str(r9.is_err()))
+
+  v = parse_int("xyz").unwrap_or(0)
+  p("unwrap_or fallback: " + str(v))
+  0
+}

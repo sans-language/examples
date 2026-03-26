@@ -1,0 +1,39 @@
+bar(n:I max:I width:I) S {
+  filled = max > 0 ? n * width / max : 0
+  line := ""
+  i := 0
+  while i < width {
+    line = line + (i < filled ? "#" : " ")
+    i += 1
+  }
+  line
+}
+
+histogram(labels:[S] vals:[I] width:I) {
+  max := 0
+  vals.each(|v:I| I { if v > max { max = v }; 0 })
+  i := 0
+  while i < labels.len() {
+    lbl = labels.get(i)
+    v = vals.get(i)
+    b = bar(v max width)
+    pad = lbl.len() < 10 ? "          "[0:10-lbl.len()] : ""
+    p("{lbl}{pad} |{b}| {str(v)}")
+    i += 1
+  }
+  0
+}
+
+main() I {
+  p("=== Monthly Sales ===")
+  months = ["Jan" "Feb" "Mar" "Apr" "May" "Jun"]
+  sales  = [120 95 210 175 230 188]
+  histogram(months sales 30)
+
+  p("")
+  p("=== Language Popularity ===")
+  langs = ["Sans" "Python" "Rust" "Go" "C"]
+  scores = [88 76 82 71 65]
+  histogram(langs scores 20)
+  0
+}

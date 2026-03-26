@@ -1,0 +1,43 @@
+// String methods: len, split, contains, replace, slicing, interpolation
+main() I {
+    s = "Hello, World!"
+    p("len = {s.len()}")
+    p("upper = {s.upper()}")
+    p("lower = {s.lower()}")
+
+    sw_hello = s.sw("Hello")
+    ew_bang = s.ew("!")
+    has_world = s.contains("World")
+    p("starts_with Hello: {sw_hello}")
+    p("ends_with !: {ew_bang}")
+    p("contains World: {has_world}")
+
+    sl1 = s[0:5]
+    sl2 = s[7:]
+    sl3 = s[:5]
+    p("slice [0:5] = {sl1}")
+    p("slice [7:] = {sl2}")
+    p("slice [:5] = {sl3}")
+
+    replaced = s.replace("World" "Sans")
+    p("replaced: {replaced}")
+
+    csv = "one,two,three,four"
+    parts = csv.split(",")
+    p("split len = {parts.len()}")
+    p("parts[1] = {parts[1]}")
+
+    trimmed = "   spaces   ".trim()
+    p("trimmed len = {trimmed.len()}")
+
+    idx = s.index_of("World")
+    p("index_of World = {idx}")
+
+    repeated = "ab".repeat(3)
+    p("repeat: {repeated}")
+
+    padded = "7".pad_left(4 "0")
+    p("padded: {padded}")
+
+    0
+}

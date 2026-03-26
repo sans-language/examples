@@ -1,0 +1,30 @@
+is_passing(score:I) B = score >= 70
+to_grade(score:I) I = score >= 90 ? 4 : score >= 80 ? 3 : score >= 70 ? 2 : 1
+
+main() I {
+  raw = "[{\"name\":\"Alice\",\"score\":95},{\"name\":\"Bob\",\"score\":62},{\"name\":\"Carol\",\"score\":81},{\"name\":\"Dave\",\"score\":74},{\"name\":\"Eve\",\"score\":55}]"
+
+  data = jp(raw)!
+  total := data.len()
+  p("total students: " + str(total))
+
+  passed := 0
+  gpa_sum := 0
+  i := 0
+  while i < total {
+    entry = data.get_index(i)
+    score = entry.get("score").get_int()
+    if is_passing(score) {
+      name = entry.get("name").get_string()
+      grade = to_grade(score)
+      gpa_sum += grade
+      passed += 1
+      p(name + " passed with score " + str(score) + " (GPA " + str(grade) + ")")
+    }
+    i += 1
+  }
+
+  p("passed: " + str(passed) + "/" + str(total))
+  p("avg GPA: " + str(gpa_sum / passed))
+  0
+}

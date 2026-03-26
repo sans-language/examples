@@ -1,0 +1,43 @@
+struct Query {
+  table:S
+  limit:I
+  offset:I
+  cond:S
+}
+
+default_query() Query {
+  Query { table: "", limit: 100, offset: 0, cond: "" }
+}
+
+with_table(q:Query, t:S) Query {
+  Query { table: t, limit: q.limit, offset: q.offset, cond: q.cond }
+}
+
+with_limit(q:Query, n:I) Query {
+  Query { table: q.table, limit: n, offset: q.offset, cond: q.cond }
+}
+
+with_offset(q:Query, n:I) Query {
+  Query { table: q.table, limit: q.limit, offset: n, cond: q.cond }
+}
+
+with_where(q:Query, w:S) Query {
+  Query { table: q.table, limit: q.limit, offset: q.offset, cond: w }
+}
+
+to_sql(q:Query) S {
+  sql := "SELECT * FROM " + q.table
+  if q.cond != "" { sql += " WHERE " + q.cond }
+  sql += " LIMIT " + str(q.limit)
+  if q.offset > 0 { sql += " OFFSET " + str(q.offset) }
+  sql
+}
+
+main() I {
+  q = with_where(with_limit(with_table(default_query(), "users"), 10), "age > 18")
+  p(to_sql(q))
+
+  q2 = with_offset(with_limit(with_table(default_query(), "orders"), 25), 50)
+  p(to_sql(q2))
+  0
+}

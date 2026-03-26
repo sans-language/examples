@@ -1,0 +1,46 @@
+enum Light { Red, Yellow, Green }
+
+enum Event { Timer, Emergency }
+
+next_state(light:Light, event:Event) Light {
+  match event {
+    Event::Emergency => Light::Red
+    Event::Timer => match light {
+      Light::Red => Light::Green
+      Light::Green => Light::Yellow
+      Light::Yellow => Light::Red
+    }
+  }
+}
+
+light_name(light:Light) S {
+  match light {
+    Light::Red => "RED"
+    Light::Yellow => "YELLOW"
+    Light::Green => "GREEN"
+  }
+}
+
+light_action(light:Light) S {
+  match light {
+    Light::Red => "stop"
+    Light::Yellow => "caution"
+    Light::Green => "go"
+  }
+}
+
+main() I {
+  state := Light::Red
+  p("Initial: " + light_name(state) + " -> " + light_action(state))
+
+  i := 0
+  while i < 5 {
+    state = next_state(state, Event::Timer)
+    p("After timer: " + light_name(state) + " -> " + light_action(state))
+    i += 1
+  }
+
+  state = next_state(state, Event::Emergency)
+  p("After emergency: " + light_name(state) + " -> " + light_action(state))
+  0
+}

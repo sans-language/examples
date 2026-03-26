@@ -1,0 +1,83 @@
+fact(n:I) I = n <= 1 ? 1 : n * fact(n - 1)
+
+fib(n:I) I = n <= 1 ? n : fib(n - 1) + fib(n - 2)
+
+sum_to(n:I) I = n <= 0 ? 0 : n + sum_to(n - 1)
+
+power(base:I exp:I) I {
+  exp == 0 ? 1 : base * power(base exp - 1)
+}
+
+count_digits(n:I) I {
+  n < 10 ? 1 : 1 + count_digits(n / 10)
+}
+
+// Flatten: each sub is an I (opaque array), copy elements into acc
+copy_into(src:I dst:I) I {
+  i := 0
+  n = src.len()
+  while i < n {
+    dst.push(src.get(i))
+    i += 1
+  }
+  0
+}
+
+flatten(nested:I acc:I) I {
+  i := 0
+  n = nested.len()
+  while i < n {
+    copy_into(nested.get(i) acc)
+    i += 1
+  }
+  acc
+}
+
+int_array_str(arr:I) S {
+  out := ""
+  i := 0
+  n = arr.len()
+  while i < n {
+    if i > 0 { out += ", " }
+    out += str(arr.get(i))
+    i += 1
+  }
+  out
+}
+
+gcd(a:I b:I) I = b == 0 ? a : gcd(b a % b)
+
+main() I {
+  p("5! = " + str(fact(5)))
+  p("10! = " + str(fact(10)))
+
+  i := 0
+  while i <= 8 {
+    p("fib(" + str(i) + ") = " + str(fib(i)))
+    i += 1
+  }
+
+  p("sum_to(10) = " + str(sum_to(10)))
+  p("sum_to(100) = " + str(sum_to(100)))
+
+  p("2^10 = " + str(power(2 10)))
+  p("3^5 = " + str(power(3 5)))
+
+  p("digits(42) = " + str(count_digits(42)))
+  p("digits(10000) = " + str(count_digits(10000)))
+
+  nested = array<I>()
+  sub1 = [1 2 3]
+  sub2 = [4 5]
+  sub3 = [6 7 8 9]
+  nested.push(sub1)
+  nested.push(sub2)
+  nested.push(sub3)
+  flat = array<I>()
+  flatten(nested flat)
+  p("flattened: " + int_array_str(flat))
+
+  p("gcd(48, 18) = " + str(gcd(48 18)))
+  p("gcd(100, 75) = " + str(gcd(100 75)))
+  0
+}

@@ -1,0 +1,29 @@
+main() I {
+  config_str = "host=localhost\nport=8080\ndebug=true\nmax_conn=100\ndb_name=myapp\ntimeout=30"
+
+  cfg = M<S S>()
+  lines = config_str.split("\n")
+  for line in lines {
+    line = line.trim()
+    if line.len() == 0 { continue }
+    if line.starts_with("#") { continue }
+    parts = line.split("=")
+    if parts.len() >= 2 {
+      cfg.set(parts.get(0).trim() parts.get(1).trim())
+    }
+  }
+
+  p("parsed " + str(cfg.len()) + " keys")
+
+  for (k v) in cfg.entries() {
+    p(k + " = " + v)
+  }
+
+  host = cfg.get("host").unwrap_or("127.0.0.1")
+  port = cfg.get("port").unwrap_or("80").to_int()
+  p("connecting to " + host + ":" + str(port))
+
+  missing = cfg.get("missing_key").unwrap_or("default_val")
+  p("missing_key = " + missing)
+  0
+}

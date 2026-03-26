@@ -1,0 +1,35 @@
+struct Temp { val I, unit S }
+
+to_f(t:Temp) Temp {
+  t.unit == "C" ?
+    Temp { val: t.val * 9 / 5 + 32, unit: "F" } :
+    t
+}
+
+to_c(t:Temp) Temp {
+  t.unit == "F" ?
+    Temp { val: (t.val - 32) * 5 / 9, unit: "C" } :
+    t
+}
+
+show(t:Temp) S = "{str(t.val)}°{t.unit}"
+
+main() I {
+  samples = [0 20 37 100 -40]
+  p("Celsius -> Fahrenheit")
+  samples.each(|v:I| I {
+    c = Temp { val: v, unit: "C" }
+    f = to_f(c)
+    p("  {show(c)} = {show(f)}")
+    0
+  })
+  p("Fahrenheit -> Celsius")
+  ftemps = [32 68 98 212 -40]
+  ftemps.each(|v:I| I {
+    f = Temp { val: v, unit: "F" }
+    c = to_c(f)
+    p("  {show(f)} = {show(c)}")
+    0
+  })
+  0
+}

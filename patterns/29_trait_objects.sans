@@ -1,0 +1,48 @@
+trait Shape {
+  fn area(self) I
+  fn name(self) S
+}
+
+struct Circle { radius:I }
+struct Rect { width:I height:I }
+struct Triangle { base:I height:I }
+
+impl Shape for Circle {
+  fn area(self) I { self.radius * self.radius * 3 }
+  fn name(self) S { "circle" }
+}
+
+impl Shape for Rect {
+  fn area(self) I { self.width * self.height }
+  fn name(self) S { "rect" }
+}
+
+impl Shape for Triangle {
+  fn area(self) I { self.base * self.height / 2 }
+  fn name(self) S { "triangle" }
+}
+
+describe(s dyn Shape) S {
+  s.name() + " area=" + str(s.area())
+}
+
+total_area(s dyn Shape, acc:I) I {
+  acc + s.area()
+}
+
+main() I {
+  c = Circle { radius: 4 }
+  r = Rect { width: 5, height: 6 }
+  t = Triangle { base: 8, height: 3 }
+
+  p(describe(c as dyn Shape))
+  p(describe(r as dyn Shape))
+  p(describe(t as dyn Shape))
+
+  sum := 0
+  sum = total_area(c as dyn Shape, sum)
+  sum = total_area(r as dyn Shape, sum)
+  sum = total_area(t as dyn Shape, sum)
+  p("total area: " + str(sum))
+  0
+}

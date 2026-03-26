@@ -1,0 +1,25 @@
+main() I {
+  text = "the quick brown fox jumps over the lazy dog the fox"
+
+  words = text.split(" ")
+  counts = M()
+
+  for w in words {
+    cur = counts.get(w)
+    n = cur.is_some() ? cur! + 1 : 1
+    counts.set(w n)
+  }
+
+  p("total words: " + str(words.len()))
+  p("unique words: " + str(counts.len()))
+
+  for (w c) in counts.entries() {
+    if c > 1 {
+      p(w + ": " + str(c))
+    }
+  }
+
+  p("'the' count: " + str(counts.get("the")!))
+  p("'fox' count: " + str(counts.get("fox")!))
+  0
+}

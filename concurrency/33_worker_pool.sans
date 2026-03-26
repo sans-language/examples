@@ -1,0 +1,28 @@
+// Multiple worker threads processing from a shared result channel
+worker(id:I tx Sender<I>) I {
+    result = id * id
+    p("worker {id} computed {result}")
+    tx.send(result)
+    0
+}
+
+main() I {
+    let (tx, rx) = channel<I>(4)
+    h1 = spawn worker(2 tx)
+    h2 = spawn worker(3 tx)
+    h3 = spawn worker(4 tx)
+    h4 = spawn worker(5 tx)
+    total := 0
+    i := 0
+    while i < 4 {
+        v = rx.recv()
+        total += v
+        i += 1
+    }
+    h1.join()
+    h2.join()
+    h3.join()
+    h4.join()
+    p("sum of squares: {total}")
+    0
+}

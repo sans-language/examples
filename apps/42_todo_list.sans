@@ -1,0 +1,48 @@
+struct Todo {
+  id I,
+  text S,
+  done B,
+}
+
+add(todos:[Todo] id:I text:S) {
+  todos.push(Todo { id: id, text: text, done: false })
+}
+
+complete(todos:[Todo] id:I) {
+  i := 0
+  while i < todos.len() {
+    t = todos.get(i)
+    if t.id == id { todos.set(i Todo { id: t.id, text: t.text, done: true }) }
+    i += 1
+  }
+  0
+}
+
+list(todos:[Todo] filter:S) {
+  i := 0
+  while i < todos.len() {
+    t = todos.get(i)
+    status = t.done ? "[x]" : "[ ]"
+    show = filter == "all" ? true : filter == "done" ? t.done : !t.done
+    if show { p("{status} #{str(t.id)}: {t.text}") }
+    i += 1
+  }
+  0
+}
+
+main() I {
+  todos = array<Todo>()
+  add(todos 1 "Buy groceries")
+  add(todos 2 "Write Sans code")
+  add(todos 3 "Read a book")
+  add(todos 4 "Go for a walk")
+  complete(todos 1)
+  complete(todos 3)
+  p("=== All todos ===")
+  list(todos "all")
+  p("=== Pending ===")
+  list(todos "pending")
+  p("=== Done ===")
+  list(todos "done")
+  0
+}

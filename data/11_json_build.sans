@@ -1,0 +1,25 @@
+main() I {
+  person = jo()
+  person.set("name" js("Alice"))
+  person.set("age" ji(30))
+  person.set("active" jb(true))
+
+  scores = ja()
+  scores.push(ji(95))
+  scores.push(ji(87))
+  scores.push(ji(92))
+  person.set("scores" scores)
+
+  addr = jo()
+  addr.set("city" js("Portland"))
+  addr.set("zip" js("97201"))
+  person.set("address" addr)
+
+  p(jfy(person))
+
+  p("name: " + person.get("name").get_string())
+  p("age: " + str(person.get("age").get_int()))
+  p("city: " + person.get("address").get("city").get_string())
+  p("scores len: " + str(person.get("scores").len()))
+  0
+}

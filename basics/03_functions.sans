@@ -1,0 +1,32 @@
+// Regular functions, expression functions, default params
+double(n:I) I = n * 2
+
+add(a:I b:I) I = a + b
+
+greet(name:S) I {
+    p("Hello, {name}!")
+    0
+}
+
+power(base:I exp:I=2) I {
+    result := 1
+    i := 0
+    while i < exp {
+        result *= base
+        i += 1
+    }
+    result
+}
+
+clamp(v:I lo:I hi:I) I = v < lo ? lo : v > hi ? hi : v
+
+main() I {
+    p(str(double(7)))
+    p(str(add(3 4)))
+    greet("world")
+    p(str(power(3 4)))
+    p(str(power(5)))
+    p(str(clamp(15 0 10)))
+    p(str(clamp(-3 0 10)))
+    0
+}

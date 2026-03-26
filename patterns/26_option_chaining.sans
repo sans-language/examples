@@ -1,0 +1,53 @@
+struct User { id:I uname:S age:I }
+
+user_name(u:User) S = u.uname
+user_age(u:User) I = u.age
+
+find_user(id:I) O<User> {
+  id == 1 ? some(User { id: 1, uname: "Alice", age: 30 }) :
+  id == 2 ? some(User { id: 2, uname: "Bob", age: 17 }) :
+  none()
+}
+
+get_adult_name(id:I) O<S> {
+  u = find_user(id)?
+  age = user_age(u)
+  nm = user_name(u)
+  age >= 18 ? some(nm) : none()
+}
+
+main() I {
+  u1 = find_user(1)
+  p("found id=1: " + str(u1.is_some()))
+
+  u99 = find_user(99)
+  p("found id=99: " + str(u99.is_none()))
+
+  opt1 = find_user(1)
+  if opt1.is_some() {
+    u = opt1!
+    nm = user_name(u)
+    p("user 1 name: " + nm)
+  }
+
+  opt99 = find_user(99)
+  age99 = opt99.is_none() ? 0 : user_age(opt99!)
+  p("user 99 age (default): " + str(age99))
+
+  adult1 = get_adult_name(1)
+  p("adult name id=1: " + adult1.unwrap_or("none"))
+
+  adult2 = get_adult_name(2)
+  p("adult name id=2 (minor): " + adult2.unwrap_or("none"))
+
+  adult99 = get_adult_name(99)
+  p("adult name id=99 (missing): " + adult99.unwrap_or("none"))
+
+  nums = [1 2 3 4 5]
+  found = nums.find(|x:I| B { x > 3 })
+  p("first > 3: " + str(found.unwrap_or(-1)))
+
+  missing = nums.find(|x:I| B { x > 99 })
+  p("first > 99: " + str(missing.unwrap_or(-1)))
+  0
+}

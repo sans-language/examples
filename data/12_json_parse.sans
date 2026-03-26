@@ -1,0 +1,22 @@
+main() I {
+  raw = "{\"title\":\"Sans\",\"version\":2,\"stable\":true,\"tags\":[\"fast\",\"small\"],\"meta\":{\"author\":\"anon\",\"year\":2024}}"
+
+  doc = jp(raw)!
+
+  p("title: " + doc.get("title").get_string())
+  p("version: " + str(doc.get("version").get_int()))
+  p("stable: " + str(doc.get("stable").get_bool()))
+
+  tags = doc.get("tags")
+  p("tags[0]: " + tags.get_index(0).get_string())
+  p("tags[1]: " + tags.get_index(1).get_string())
+  p("tags count: " + str(tags.len()))
+
+  meta = doc.get("meta")
+  p("author: " + meta.get("author").get_string())
+  p("year: " + str(meta.get("year").get_int()))
+
+  p("title type: " + doc.get("title").type_of())
+  p("version type: " + doc.get("version").type_of())
+  0
+}

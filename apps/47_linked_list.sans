@@ -1,0 +1,57 @@
+struct Node { val I, next I }
+
+push(nodes:[Node] val:I head:I) I {
+  idx = nodes.len()
+  nodes.push(Node { val: val, next: head })
+  idx
+}
+
+list_len(nodes:[Node] head:I) I {
+  n := 0
+  cur := head
+  while cur >= 0 {
+    node = nodes.get(cur)
+    n += 1
+    cur = node.next
+  }
+  n
+}
+
+list_print(nodes:[Node] head:I) {
+  cur := head
+  line := ""
+  while cur >= 0 {
+    node = nodes.get(cur)
+    line = line + str(node.val)
+    if node.next >= 0 { line = line + " -> " }
+    cur = node.next
+  }
+  p(line)
+  0
+}
+
+list_sum(nodes:[Node] head:I) I {
+  s := 0
+  cur := head
+  while cur >= 0 {
+    node = nodes.get(cur)
+    s += node.val
+    cur = node.next
+  }
+  s
+}
+
+main() I {
+  nodes = array<Node>()
+  head := -1
+  head = push(nodes 10 head)
+  head = push(nodes 20 head)
+  head = push(nodes 30 head)
+  head = push(nodes 40 head)
+  head = push(nodes 50 head)
+  p("List:")
+  list_print(nodes head)
+  p("Length: {str(list_len(nodes head))}")
+  p("Sum: {str(list_sum(nodes head))}")
+  0
+}

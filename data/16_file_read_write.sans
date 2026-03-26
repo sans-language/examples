@@ -1,0 +1,25 @@
+main() I {
+  path = "/tmp/sans_example_rw.txt"
+
+  fw(path "line one\nline two\nline three\n")
+  p("wrote file: " + path)
+  p("exists: " + str(fe(path)))
+
+  content = fr(path)
+  p("content length: " + str(content.len()))
+
+  lines = content.split("\n")
+  num_lines = lines.len()
+  i := 0
+  while i < num_lines - 1 {
+    line = lines.get(i)
+    p("[" + str(i) + "] " + line)
+    i += 1
+  }
+
+  fa(path "line four\n")
+  updated = fr(path)
+  new_lines = updated.split("\n")
+  p("after append, lines: " + str(new_lines.len() - 1))
+  0
+}

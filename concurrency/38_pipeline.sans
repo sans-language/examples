@@ -1,0 +1,54 @@
+// Multi-stage pipeline: stage1 -> channel -> stage2 -> channel -> stage3
+stage1(tx Sender<I>) I {
+    i := 1
+    while i <= 5 {
+        tx.send(i)
+        i += 1
+    }
+    tx.send(0)
+    0
+}
+
+stage2(rx Receiver<I> tx Sender<I>) I {
+    done := false
+    while done == false {
+        v = rx.recv()
+        if v == 0 {
+            tx.send(0)
+            done = true
+        } else {
+            tx.send(v * 2)
+        }
+    }
+    0
+}
+
+stage3(rx Receiver<I> out Sender<I>) I {
+    sum := 0
+    done := false
+    while done == false {
+        v = rx.recv()
+        if v == 0 {
+            done = true
+        } else {
+            sum += v
+        }
+    }
+    out.send(sum)
+    0
+}
+
+main() I {
+    let (tx1, rx1) = channel<I>(6)
+    let (tx2, rx2) = channel<I>(6)
+    let (out_tx, out_rx) = channel<I>(1)
+    h1 = spawn stage1(tx1)
+    h2 = spawn stage2(rx1 tx2)
+    h3 = spawn stage3(rx2 out_tx)
+    result = out_rx.recv()
+    h1.join()
+    h2.join()
+    h3.join()
+    p("pipeline result (sum of doubled 1..5): {result}")
+    0
+}

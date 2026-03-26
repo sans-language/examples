@@ -1,0 +1,41 @@
+enum Shape { Circle(I), Rect(I), Triangle(I) }
+
+struct Point { x:I y:I }
+
+describe_int(n:I) S {
+  match n {
+    0 => "zero"
+    1 => "one"
+    n if n < 0 => "negative"
+    _ => "many"
+  }
+}
+
+area(s:Shape) I {
+  match s {
+    Shape::Circle(r) => r * r * 3
+    Shape::Rect(side) => side * side
+    Shape::Triangle(b) => b * b / 2
+  }
+}
+
+sum_point(pt:Point) I {
+  match pt {
+    Point { x, y } => x + y
+  }
+}
+
+main() I {
+  p(describe_int(0))
+  p(describe_int(1))
+  p(describe_int(-5))
+  p(describe_int(99))
+
+  p("circle area: " + str(area(Shape::Circle(4))))
+  p("rect area: " + str(area(Shape::Rect(5))))
+  p("triangle area: " + str(area(Shape::Triangle(6))))
+
+  pt = Point { x: 7, y: 3 }
+  p("point sum: " + str(sum_point(pt)))
+  0
+}

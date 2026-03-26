@@ -1,0 +1,52 @@
+// Result, Option, ? operator, unwrap_or, combinators
+safe_div(a:I b:I) R<I> {
+    b == 0 ? err("division by zero") : ok(a / b)
+}
+
+parse_positive(s:S) R<I> {
+    n = stoi(s)
+    n <= 0 ? err("not positive: {s}") : ok(n)
+}
+
+lookup(m:M<S I> k:S) O<I> {
+    v = m.get(k)?
+    some(v * 10)
+}
+
+main() I {
+    r1 = safe_div(10 2)
+    p("10/2 = {r1!}")
+
+    r2 = safe_div(5 0)
+    p("is_err: {r2.is_err()}")
+    p("err msg: {r2.error()}")
+    p("default: {r2.unwrap_or(-1)}")
+
+    r3 = parse_positive("42")
+    p("parsed: {r3!}")
+
+    r4 = parse_positive("-5")
+    p("neg err: {r4.is_err()}")
+
+    mapped = safe_div(8 2).map(|x:I| I { x * 100 })
+    p("mapped: {mapped!}")
+
+    chained = safe_div(20 4).and_then(|x:I| R<I> { safe_div(x 5) })
+    p("chained: {chained!}")
+
+    m = M()
+    m.set("x" 7)
+    o1 = lookup(m "x")
+    p("found: {o1!}")
+
+    o2 = lookup(m "z")
+    p("missing default: {o2.unwrap_or(0)}")
+
+    j = jp("{\"name\":\"sans\",\"version\":8}")!
+    jname = j.get("name").get_string()
+    jver = j.get("version").get_int()
+    p("json name: {jname}")
+    p("json version: {jver}")
+
+    0
+}

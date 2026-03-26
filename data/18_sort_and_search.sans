@@ -1,0 +1,33 @@
+binary_search(arr:Array<I> target:I) I {
+  lo := 0
+  hi := arr.len() - 1
+  while lo <= hi {
+    mid = (lo + hi) / 2
+    v = arr.get(mid)
+    if v == target { return mid }
+    if v < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  -1
+}
+
+main() I {
+  nums = [42 7 19 3 88 55 1 34 21 13]
+  p("unsorted: " + nums.join(" "))
+
+  nums.sort()
+  p("sorted:   " + nums.join(" "))
+
+  p("min: " + str(nums.min()))
+  p("max: " + str(nums.max()))
+  p("sum: " + str(nums.sum()))
+
+  idx = binary_search(nums 21)
+  p("index of 21: " + str(idx))
+
+  idx2 = binary_search(nums 99)
+  p("index of 99: " + str(idx2))
+
+  found = nums.find(|x:I| B { x > 50 })
+  p("first > 50: " + str(found!))
+  0
+}

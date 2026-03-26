@@ -1,0 +1,30 @@
+main() I {
+  csv = "name,age,score\nAlice,30,95\nBob,25,87\nCarol,35,92\nDave,28,78"
+
+  lines = csv.split("\n")
+  header = lines.get(0)
+  cols = header.split(",")
+  p("columns: " + cols.join(" | "))
+
+  total_score := 0
+  row := 1
+  num_lines = lines.len()
+  while row < num_lines {
+    line = lines.get(row)
+    fields = line.split(",")
+    name = fields.get(0)
+    age_s = fields.get(1)
+    age = string_to_int(age_s)
+    score_s = fields.get(2)
+    score = string_to_int(score_s)
+    total_score += score
+    p(name + " (age " + str(age) + ") scored " + str(score))
+    row += 1
+  }
+
+  num_rows = num_lines - 1
+  avg = total_score / num_rows
+  p("rows: " + str(num_rows))
+  p("avg score: " + str(avg))
+  0
+}

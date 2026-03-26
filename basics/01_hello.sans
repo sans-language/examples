@@ -1,0 +1,17 @@
+// Hello world and string interpolation
+main() I {
+    p("Hello, world!")
+
+    name = "Sans"
+    version = 8
+    p("Welcome to {name} v{version}!")
+
+    a = 10
+    b = 32
+    p("The answer is {a + b}")
+
+    lang = "compiled"
+    p("{name} is {lang} and fast")
+
+    0
+}

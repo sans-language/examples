@@ -1,0 +1,73 @@
+// 2D matrix using flat array with row*cols+col index math
+
+mat_idx(cols:I r:I c:I) I = r * cols + c
+
+mat_get(data:[I] cols:I r:I c:I) I = data.get(mat_idx(cols r c))
+
+mat_set(data:[I] cols:I r:I c:I v:I) { data.set(mat_idx(cols r c) v) }
+
+make_mat(rows:I cols:I) [I] {
+  data = array<I>()
+  i := 0
+  while i < rows * cols { data.push(0); i += 1 }
+  data
+}
+
+multiply(a:[I] b:[I] n:I) [I] {
+  c = make_mat(n n)
+  i := 0
+  while i < n {
+    j := 0
+    while j < n {
+      s := 0
+      k := 0
+      while k < n { s += mat_get(a n i k) * mat_get(b n k j); k += 1 }
+      mat_set(c n i j s)
+      j += 1
+    }
+    i += 1
+  }
+  c
+}
+
+transpose(m:[I] n:I) [I] {
+  t = make_mat(n n)
+  i := 0
+  while i < n {
+    j := 0
+    while j < n { mat_set(t n j i mat_get(m n i j)); j += 1 }
+    i += 1
+  }
+  t
+}
+
+print_mat(data:[I] n:I) {
+  i := 0
+  while i < n {
+    line := ""
+    j := 0
+    while j < n {
+      line = line + str(mat_get(data n i j)) + " "
+      j += 1
+    }
+    p(line.trim)
+    i += 1
+  }
+  0
+}
+
+main() I {
+  a = make_mat(3 3)
+  mat_set(a 3 0 0 1); mat_set(a 3 0 1 2); mat_set(a 3 0 2 3)
+  mat_set(a 3 1 0 4); mat_set(a 3 1 1 5); mat_set(a 3 1 2 6)
+  mat_set(a 3 2 0 7); mat_set(a 3 2 1 8); mat_set(a 3 2 2 9)
+  p("Matrix A:")
+  print_mat(a 3)
+  b = transpose(a 3)
+  p("Transpose:")
+  print_mat(b 3)
+  c = multiply(a b 3)
+  p("A * Transpose(A):")
+  print_mat(c 3)
+  0
+}

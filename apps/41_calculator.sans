@@ -1,0 +1,27 @@
+apply(a:I op:S b:I) I {
+  match op {
+    "+" => a + b
+    "-" => a - b
+    "*" => a * b
+    "/" => b == 0 ? 0 : a / b
+    _ => 0
+  }
+}
+
+eval(expr:S) I {
+  parts = expr.split(" ")
+  a = parts.get(0).to_int
+  op = parts.get(1)
+  b = parts.get(2).to_int
+  apply(a op b)
+}
+
+main() I {
+  exprs = ["3 + 4" "10 - 3" "6 * 7" "20 / 4" "9 + 1"]
+  exprs.each(|e:S| I {
+    r = eval(e)
+    p("{e} = {str(r)}")
+    0
+  })
+  0
+}

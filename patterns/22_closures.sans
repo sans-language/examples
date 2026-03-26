@@ -1,0 +1,38 @@
+// Closures: capture, higher-order, compose
+apply(f:I x:I) I = fcall(f x)
+
+main() I {
+  base = 10
+  add_base = |x:I| I { x + base }
+  p("add_base(5): " + str(add_base(5)))
+
+  scale = 3
+  triple = |x:I| I { x * scale }
+  p("triple(7): " + str(triple(7)))
+
+  p("apply(triple, 4): " + str(apply(triple 4)))
+
+  double = |x:I| I { x * 2 }
+  gx = apply(triple 3)
+  p("compose(double, triple, 3): " + str(apply(double gx)))
+
+  count := 0
+  nums = [1 2 3 4 5]
+  for x in nums { count += x }
+  p("sum via loop: " + str(count))
+
+  threshold := 3
+  filtered = array<I>()
+  for x in nums {
+    if x > threshold { filtered.push(x) }
+  }
+  out := ""
+  fi := 0
+  while fi < filtered.len() {
+    if fi > 0 { out += ", " }
+    out += str(filtered.get(fi))
+    fi += 1
+  }
+  p("filtered > 3: " + out)
+  0
+}

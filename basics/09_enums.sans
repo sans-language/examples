@@ -1,0 +1,50 @@
+// Enum definition, match with destructuring, data variants
+enum Direction {
+    North,
+    South,
+    East,
+    West,
+}
+
+enum Shape {
+    Circle(I),
+    Rect(I, I),
+    Square(I),
+}
+
+area(s:Shape) I {
+    match s {
+        Shape::Circle(r) => r * r,
+        Shape::Rect(w, h) => w * h,
+        Shape::Square(s) => s * s,
+    }
+}
+
+dir_name(d:Direction) S {
+    match d {
+        Direction::North => "North",
+        Direction::South => "South",
+        Direction::East => "East",
+        Direction::West => "West",
+    }
+}
+
+main() I {
+    d = Direction::North
+    p("direction: {dir_name(d)}")
+
+    dirs = [Direction::North Direction::East Direction::South Direction::West]
+    for dir in dirs {
+        p("dir: {dir_name(dir)}")
+    }
+
+    c = Shape::Circle(5)
+    r = Shape::Rect(4 6)
+    sq = Shape::Square(7)
+
+    p("circle r^2 = {area(c)}")
+    p("rect area = {area(r)}")
+    p("square area = {area(sq)}")
+
+    0
+}

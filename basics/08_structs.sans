@@ -1,0 +1,56 @@
+// Struct definition, generic structs, trait impls, free functions
+struct Point {
+    x I,
+    y I,
+}
+
+struct Box<T> {
+    value T,
+    label S,
+}
+
+trait Describe {
+    fn describe(self) S
+}
+
+impl Describe for Point {
+    fn describe(self) S {
+        "Point(" + str(self.x) + ", " + str(self.y) + ")"
+    }
+}
+
+point_dist_sq(p:Point) I = p.x * p.x + p.y * p.y
+
+point_translate(p:Point, dx:I, dy:I) Point {
+    nx = p.x + dx
+    ny = p.y + dy
+    Point{x: nx, y: ny}
+}
+
+main() I {
+    p1 = Point{x: 3, y: 4}
+    p("p1 desc: " + p1.describe())
+    p("dist_sq = " + str(point_dist_sq(p1)))
+
+    p2 = point_translate(p1, 1, 2)
+    p("p2 = " + p2.describe())
+
+    bi = Box<I>{value: 42, label: "answer"}
+    p("box label=" + bi.label + " value=" + str(bi.value))
+
+    bs = Box<S>{value: "hello", label: "greeting"}
+    p("box label=" + bs.label + " value=" + bs.value)
+
+    pts = array<dyn Describe>()
+    pts.push(Point{x:0 y:0} as dyn Describe)
+    pts.push(Point{x:1 y:1} as dyn Describe)
+    pts.push(Point{x:2 y:2} as dyn Describe)
+    i := 0
+    while i < pts.len() {
+        pt = pts[i]
+        p("pt: " + pt.describe())
+        i += 1
+    }
+
+    0
+}

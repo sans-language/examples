@@ -1,0 +1,57 @@
+// if/else, ternary, while, for, break, continue, match
+main() I {
+    x = 10
+    if x > 5 {
+        p("x is greater than 5")
+    } else {
+        p("x is 5 or less")
+    }
+
+    label = x % 2 == 0 ? "even" : "odd"
+    p("x is " + label)
+
+    i := 1
+    while i <= 5 {
+        p("while i = " + str(i))
+        i += 1
+    }
+
+    arr = [10 20 30 40 50]
+    for v in arr {
+        p("for v = " + str(v))
+    }
+
+    j := 0
+    while true {
+        j += 1
+        if j == 3 { break }
+    }
+    p("broke at j = " + str(j))
+
+    n := 0
+    while n < 6 {
+        n += 1
+        if n % 2 == 0 { continue }
+        p("odd n = " + str(n))
+    }
+
+    val = 2
+    msg = match val {
+        1 => "one"
+        2 => "two"
+        3 => "three"
+        _ => "other"
+    }
+    p("match: " + msg)
+
+    score = 85
+    grade = match score {
+        n if n >= 90 => "A"
+        n if n >= 80 => "B"
+        n if n >= 70 => "C"
+        _ => "F"
+    }
+    p("grade: " + grade)
+
+    0
+}

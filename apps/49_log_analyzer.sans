@@ -1,0 +1,47 @@
+struct LogEntry { ts S, level S, msg S }
+
+parse_line(line:S) LogEntry {
+  parts = line.split(" ")
+  ts = parts.get(0)
+  level = parts.get(1)
+  msg_parts = parts.slice(2 parts.len())
+  msg = msg_parts.join(" ")
+  LogEntry { ts: ts, level: level, msg: msg }
+}
+
+main() I {
+  lines = [
+    "10:00:01 INFO  Server started on port 8080"
+    "10:00:05 DEBUG Loaded config file"
+    "10:01:12 INFO  New connection from 192.168.1.1"
+    "10:01:15 ERROR Failed to open database: timeout"
+    "10:01:20 WARN  Retry attempt 1 of 3"
+    "10:01:25 ERROR Database connection refused"
+    "10:01:30 INFO  Falling back to in-memory store"
+    "10:02:00 DEBUG Cache miss for key user:42"
+    "10:02:05 WARN  High memory usage: 87%"
+    "10:02:10 INFO  Request completed in 45ms"
+  ]
+  counts = M<S I>()
+  errors = array<S>()
+  entries := 0
+  lines.each(|line:S| I {
+    e = parse_line(line)
+    entries += 1
+    elv = e.level
+    cur = counts.get(elv).unwrap_or(0)
+    counts.set(elv cur + 1)
+    if e.level == "ERROR" { errors.push(e.ts + " " + e.msg) }
+    0
+  })
+  p("=== Log Summary ({str(entries)} lines) ===")
+  levels = ["INFO" "DEBUG" "WARN" "ERROR"]
+  levels.each(|lv:S| I {
+    n = counts.get(lv).unwrap_or(0)
+    p("  {lv}: {str(n)}")
+    0
+  })
+  p("=== Errors ({str(errors.len())}) ===")
+  errors.each(|e:S| I { p("  " + e); 0 })
+  0
+}

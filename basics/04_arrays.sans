@@ -1,0 +1,32 @@
+// Array creation, push, map, filter, find, reduce
+main() I {
+    a = [1 2 3 4 5]
+    p("len = {a.len()}")
+    p("first = {a[0]}, last = {a[4]}")
+
+    a.push(6)
+    p("after push: len = {a.len()}")
+
+    doubled = a.map(|x:I| I { x * 2 })
+    p("doubled[0] = {doubled[0]}, doubled[5] = {doubled[5]}")
+
+    evens = a.filter(|x:I| B { x % 2 == 0 })
+    p("evens len = {evens.len()}")
+
+    found = a.find(|x:I| B { x > 4 })
+    p("first > 4: {found!}")
+
+    total = a.reduce(0 |acc:I x:I| I { acc + x })
+    p("sum = {total}")
+
+    joined = a.map(|x:I| S { str(x) }).join(", ")
+    p("joined: {joined}")
+
+    has3 = a.contains(3)
+    p("contains 3: {has3}")
+
+    rev = [10 20 30].reverse()
+    p("reversed[0] = {rev[0]}")
+
+    0
+}

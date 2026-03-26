@@ -1,0 +1,50 @@
+// Generic structs and stack via plain array
+struct Pair<A B> { first:A second:B }
+
+stack_new() I = array<I>()
+
+stack_push(s:I v:I) I {
+  s.push(v)
+  0
+}
+
+stack_pop(s:I) O<I> {
+  s.len() == 0 ? none() : some(s.pop())
+}
+
+stack_peek(s:I) O<I> {
+  n = s.len()
+  n == 0 ? none() : some(s.get(n - 1))
+}
+
+stack_size(s:I) I = s.len()
+
+main() I {
+  p1 = Pair<I I> { first: 10, second: 20 }
+  p("pair: " + str(p1.first) + ", " + str(p1.second))
+
+  // swap manually
+  p2 = Pair<I I> { first: p1.second, second: p1.first }
+  p("swapped: " + str(p2.first) + ", " + str(p2.second))
+
+  ps = Pair<S I> { first: "score", second: 42 }
+  p("mixed pair: " + ps.first + "=" + str(ps.second))
+
+  s = stack_new()
+  stack_push(s 1)
+  stack_push(s 2)
+  stack_push(s 3)
+  p("stack size: " + str(stack_size(s)))
+
+  top = stack_peek(s)
+  p("peek: " + str(top.unwrap_or(-1)))
+
+  v1 = stack_pop(s)
+  v2 = stack_pop(s)
+  p("popped: " + str(v1!) + ", " + str(v2!))
+  p("remaining: " + str(stack_size(s)))
+
+  empty = stack_new()
+  p("empty pop: " + str(stack_pop(empty).is_none()))
+  0
+}

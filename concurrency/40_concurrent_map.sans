@@ -1,0 +1,35 @@
+// Parallel map: apply function to array elements concurrently
+transform(idx:I val:I tx Sender<I>) I {
+    tx.send(val * val + idx)
+    0
+}
+
+main() I {
+    vals = [10 20 30 40 50 60 70 80]
+    let (tx, rx) = channel<I>(8)
+    h1 = spawn transform(0 10 tx)
+    h2 = spawn transform(1 20 tx)
+    h3 = spawn transform(2 30 tx)
+    h4 = spawn transform(3 40 tx)
+    h5 = spawn transform(4 50 tx)
+    h6 = spawn transform(5 60 tx)
+    h7 = spawn transform(6 70 tx)
+    h8 = spawn transform(7 80 tx)
+    total := 0
+    i := 0
+    while i < 8 {
+        v = rx.recv()
+        total += v
+        i += 1
+    }
+    h1.join()
+    h2.join()
+    h3.join()
+    h4.join()
+    h5.join()
+    h6.join()
+    h7.join()
+    h8.join()
+    p("concurrent map results summed: {total}")
+    0
+}

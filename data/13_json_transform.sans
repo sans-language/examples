@@ -1,0 +1,28 @@
+main() I {
+  raw = "{\"items\":[{\"name\":\"apple\",\"price\":120},{\"name\":\"banana\",\"price\":50},{\"name\":\"cherry\",\"price\":300}],\"discount\":10}"
+
+  doc = jp(raw)!
+  discount = doc.get("discount").get_int()
+  p("discount: " + str(discount) + "%")
+
+  items = doc.get("items")
+  count = items.len()
+  total := 0
+  i := 0
+  while i < count {
+    item = items.get_index(i)
+    price = item.get("price").get_int()
+    discounted = price - (price * discount / 100)
+    item.set("discounted_price" ji(discounted))
+    total += discounted
+    p(item.get("name").get_string() + ": " + str(price) + " -> " + str(discounted))
+    i += 1
+  }
+
+  doc.set("total" ji(total))
+  doc.set("currency" js("USD"))
+
+  p("total: " + str(total))
+  p(jfy(doc))
+  0
+}

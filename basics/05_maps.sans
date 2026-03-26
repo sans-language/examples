@@ -1,0 +1,39 @@
+// Map creation, set/get, has, len, keys, vals, iteration
+main() I {
+    m = M()
+    m.set("apple" 3)
+    m.set("banana" 7)
+    m.set("cherry" 1)
+
+    av = m.get("apple")!
+    bv = m.get("banana")!
+    p("apple = {av}")
+    p("banana = {bv}")
+
+    has_cherry = m.has("cherry")
+    has_grape = m.has("grape")
+    p("has cherry: {has_cherry}")
+    p("has grape: {has_grape}")
+    p("len = {m.len()}")
+
+    missing = m.get("grape").unwrap_or(0)
+    p("grape default = {missing}")
+
+    ks = m.keys()
+    p("key count = {ks.len()}")
+
+    vs = m.vals()
+    total := 0
+    for v in vs {
+        total += v
+    }
+    p("sum of vals = {total}")
+
+    scores = M<S S>()
+    scores.set("alice" "A")
+    scores.set("bob" "B+")
+    ag = scores.get("alice")!
+    p("alice grade: {ag}")
+
+    0
+}

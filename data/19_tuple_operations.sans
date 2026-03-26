@@ -1,0 +1,31 @@
+minmax(arr:Array<I>) (I I) {
+  mn := arr.get(0)
+  mx := arr.get(0)
+  for v in arr {
+    if v < mn { mn = v }
+    if v > mx { mx = v }
+  }
+  (mn mx)
+}
+
+main() I {
+  nums = [5 3 9 1 7 2 8 4 6]
+  result = minmax(nums)
+  p("min=" + str(result.0) + " max=" + str(result.1))
+
+  names = ["alice" "bob" "carol"]
+  pairs = names.enumerate()
+  for t in pairs {
+    p(str(t.0) + ": " + t.1)
+  }
+
+  xs = [1 2 3]
+  ys = [10 20 30]
+  zipped = xs.zip(ys)
+  sums = zipped.map(|t:(I I)| I { t.0 + t.1 })
+  p("zipped sums: " + sums.join(" "))
+
+  t3 = (42 "hello" true)
+  p("tuple.0=" + str(t3.0) + " tuple.1=" + t3.1)
+  0
+}
