@@ -18,7 +18,7 @@ histogram(labels:[S] vals:[I] width:I) {
     v = vals.get(i)
     b = bar(v max width)
     pad = lbl.len() < 10 ? "          "[0:10-lbl.len()] : ""
-    p("{lbl}{pad} |{b}| {str(v)}")
+    p(lbl + pad + " |" + b + "| " + str(v))
     i += 1
   }
   0

@@ -35,7 +35,7 @@ main() I {
   nums.each(|n:I| I {
     r = to_roman(n)
     back = from_roman(r)
-    p("{str(n)} = {r} -> {str(back)}")
+    p(str(n) + " = " + r + " -> " + str(back))
     0
   })
   0

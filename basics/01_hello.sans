@@ -4,14 +4,15 @@ main() I {
 
     name = "Sans"
     version = 8
-    p("Welcome to {name} v{version}!")
+    p("Welcome to " + name + " v" + str(version) + "!")
 
     a = 10
     b = 32
-    p("The answer is {a + b}")
+    ab = a + b
+    p("The answer is " + str(ab))
 
     lang = "compiled"
-    p("{name} is {lang} and fast")
+    p(name + " is " + lang + " and fast")
 
     0
 }

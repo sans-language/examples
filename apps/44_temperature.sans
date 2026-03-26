@@ -12,7 +12,7 @@ to_c(t:Temp) Temp {
     t
 }
 
-show(t:Temp) S = "{str(t.val)}°{t.unit}"
+show(t:Temp) S = str(t.val) + "°" + t.unit
 
 main() I {
   samples = [0 20 37 100 -40]
@@ -20,7 +20,7 @@ main() I {
   samples.each(|v:I| I {
     c = Temp { val: v, unit: "C" }
     f = to_f(c)
-    p("  {show(c)} = {show(f)}")
+    p("  " + show(c) + " = " + show(f))
     0
   })
   p("Fahrenheit -> Celsius")
@@ -28,7 +28,7 @@ main() I {
   ftemps.each(|v:I| I {
     f = Temp { val: v, unit: "F" }
     c = to_c(f)
-    p("  {show(f)} = {show(c)}")
+    p("  " + show(f) + " = " + show(c))
     0
   })
   0

@@ -19,7 +19,7 @@ main() I {
     h3.join()
     h4.join()
     total = s1 + s2 + s3 + s4
-    p("chunk sums: {s1}, {s2}, {s3}, {s4}")
-    p("total sum 1..20 = {total}")
+    p("chunk sums: " + str(s1) + ", " + str(s2) + ", " + str(s3) + ", " + str(s4))
+    p("total sum 1..20 = " + str(total))
     0
 }

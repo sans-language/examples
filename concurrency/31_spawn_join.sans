@@ -1,6 +1,6 @@
 // Basic thread spawning and joining
 worker(id:I) I {
-    p("worker {id} running")
+    p("worker " + str(id) + " running")
     id * 10
 }
 

@@ -1,0 +1,91 @@
+// REST API demo: GET /items and POST /items
+// serve() blocks forever; route logic is demonstrated with simulated requests
+
+// Return a single item as a JSON string
+item_json(nid:I nm:S qty:I) S {
+  obj = jo()
+  obj.set("id"   ji(nid))
+  obj.set("name" js(nm))
+  obj.set("qty"  ji(qty))
+  jfy(obj)
+}
+
+// Return all items as a JSON array string
+items_json(ids:[I] nms:[S] qtys:[I]) S {
+  out := "["
+  i := 0
+  while i < ids.len() {
+    if i > 0 { out = out + "," }
+    out = out + item_json(ids.get(i) nms.get(i) qtys.get(i))
+    i += 1
+  }
+  out + "]"
+}
+
+handle_get(ids:[I] nms:[S] qtys:[I]) I {
+  body = items_json(ids nms qtys)
+  p("GET /items 200: " + body)
+  200
+}
+
+handle_post(ids:[I] nms:[S] qtys:[I] raw:S) I {
+  parsed = jp(raw)
+  if parsed.is_err {
+    p("POST /items 400: bad JSON")
+    return 400
+  }
+  doc  = parsed!
+  nj   = doc.get("name")
+  qj   = doc.get("qty")
+  nm   = nj.get_string()
+  qty  = qj.get_int()
+  nid  = ids.len() + 1
+  ids.push(nid)
+  nms.push(nm)
+  qtys.push(qty)
+  resp = item_json(nid nm qty)
+  p("POST /items 201: " + resp)
+  201
+}
+
+route(ids:[I] nms:[S] qtys:[I] method:S path:S body:S) I {
+  if method == "GET" && path == "/items" {
+    return handle_get(ids nms qtys)
+  }
+  if method == "POST" && path == "/items" {
+    return handle_post(ids nms qtys body)
+  }
+  p("404: " + method + " " + path)
+  404
+}
+
+main() I {
+  p("=== REST API Demo ===")
+  p("Routes: GET /items  POST /items")
+  p("")
+
+  ids  = array<I>()
+  nms  = array<S>()
+  qtys = array<I>()
+  ids.push(1); nms.push("Widget"); qtys.push(42)
+  ids.push(2); nms.push("Gadget"); qtys.push(7)
+
+  p("--- GET /items ---")
+  route(ids nms qtys "GET" "/items" "")
+
+  p("")
+  p("--- POST /items (name:Doohickey,qty:3) ---")
+  route(ids nms qtys "POST" "/items" "{\"name\":\"Doohickey\",\"qty\":3}")
+
+  p("")
+  p("--- GET /items (after create) ---")
+  route(ids nms qtys "GET" "/items" "")
+
+  p("")
+  p("--- GET /unknown ---")
+  route(ids nms qtys "GET" "/unknown" "")
+
+  p("")
+  p("To run a live server: serve(8080 fptr(\"handler\"))")
+  0
+}

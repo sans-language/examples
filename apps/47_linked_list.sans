@@ -51,7 +51,7 @@ main() I {
   head = push(nodes 50 head)
   p("List:")
   list_print(nodes head)
-  p("Length: {str(list_len(nodes head))}")
-  p("Sum: {str(list_sum(nodes head))}")
+  p("Length: " + str(list_len(nodes head)))
+  p("Sum: " + str(list_sum(nodes head)))
   0
 }

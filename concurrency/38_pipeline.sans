@@ -49,6 +49,6 @@ main() I {
     h1.join()
     h2.join()
     h3.join()
-    p("pipeline result (sum of doubled 1..5): {result}")
+    p("pipeline result (sum of doubled 1..5): " + str(result))
     0
 }

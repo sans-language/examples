@@ -40,7 +40,7 @@ run_next(tasks:[Task]) O<Task> {
 show_queue(tasks:[Task]) {
   tasks.each(|t:Task| I {
     st = t.done ? "[done]" : "[pend]"
-    p("  {st} P{str(t.priority)} #{str(t.id)}: {t.name}")
+    p("  " + st + " P" + str(t.priority) + " #" + str(t.id) + ": " + t.name)
     0
   })
   0
@@ -62,7 +62,7 @@ main() I {
     t = run_next(tasks)
     if t.is_some {
       tv = t!
-      p("Ran: [{str(tv.priority)}] {tv.name}")
+      p("Ran: [" + str(tv.priority) + "] " + tv.name)
     }
     i += 1
   }

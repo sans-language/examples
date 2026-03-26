@@ -34,14 +34,15 @@ main() I {
     if e.level == "ERROR" { errors.push(e.ts + " " + e.msg) }
     0
   })
-  p("=== Log Summary ({str(entries)} lines) ===")
+  p("=== Log Summary (" + str(entries) + " lines) ===")
   levels = ["INFO" "DEBUG" "WARN" "ERROR"]
   levels.each(|lv:S| I {
     n = counts.get(lv).unwrap_or(0)
-    p("  {lv}: {str(n)}")
+    p("  " + lv + ": " + str(n))
     0
   })
-  p("=== Errors ({str(errors.len())}) ===")
+  errlen = errors.len()
+  p("=== Errors (" + str(errlen) + ") ===")
   errors.each(|e:S| I { p("  " + e); 0 })
   0
 }

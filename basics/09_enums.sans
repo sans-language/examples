@@ -31,20 +31,20 @@ dir_name(d:Direction) S {
 
 main() I {
     d = Direction::North
-    p("direction: {dir_name(d)}")
+    p("direction: " + dir_name(d))
 
     dirs = [Direction::North Direction::East Direction::South Direction::West]
     for dir in dirs {
-        p("dir: {dir_name(dir)}")
+        p("dir: " + dir_name(dir))
     }
 
     c = Shape::Circle(5)
     r = Shape::Rect(4 6)
     sq = Shape::Square(7)
 
-    p("circle r^2 = {area(c)}")
-    p("rect area = {area(r)}")
-    p("square area = {area(sq)}")
+    p("circle r^2 = " + str(area(c)))
+    p("rect area = " + str(area(r)))
+    p("square area = " + str(area(sq)))
 
     0
 }

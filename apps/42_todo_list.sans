@@ -24,7 +24,7 @@ list(todos:[Todo] filter:S) {
     t = todos.get(i)
     status = t.done ? "[x]" : "[ ]"
     show = filter == "all" ? true : filter == "done" ? t.done : !t.done
-    if show { p("{status} #{str(t.id)}: {t.text}") }
+    if show { p(status + " #" + str(t.id) + ": " + t.text) }
     i += 1
   }
   0

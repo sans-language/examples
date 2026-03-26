@@ -2,7 +2,7 @@
 producer(tx Sender<I>) I {
     i := 1
     while i <= 5 {
-        p("producing {i}")
+        p("producing " + str(i))
         tx.send(i)
         i += 1
     }
@@ -17,8 +17,9 @@ consumer(rx Receiver<I> tx Sender<I>) I {
         if v == 0 {
             done = true
         } else {
-            p("consuming {v} -> {v * v}")
-            tx.send(v * v)
+            vsq = v * v
+            p("consuming " + str(v) + " -> " + str(vsq))
+            tx.send(vsq)
         }
     }
     0
@@ -37,6 +38,6 @@ main() I {
     }
     hp.join()
     hc.join()
-    p("total: {total}")
+    p("total: " + str(total))
     0
 }

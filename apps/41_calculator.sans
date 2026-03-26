@@ -20,7 +20,7 @@ main() I {
   exprs = ["3 + 4" "10 - 3" "6 * 7" "20 / 4" "9 + 1"]
   exprs.each(|e:S| I {
     r = eval(e)
-    p("{e} = {str(r)}")
+    p(e + " = " + str(r))
     0
   })
   0

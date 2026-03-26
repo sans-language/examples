@@ -5,7 +5,7 @@ safe_div(a:I b:I) R<I> {
 
 parse_positive(s:S) R<I> {
     n = stoi(s)
-    n <= 0 ? err("not positive: {s}") : ok(n)
+    n <= 0 ? err("not positive: " + s) : ok(n)
 }
 
 lookup(m:M<S I> k:S) O<I> {
@@ -15,38 +15,38 @@ lookup(m:M<S I> k:S) O<I> {
 
 main() I {
     r1 = safe_div(10 2)
-    p("10/2 = {r1!}")
+    p("10/2 = " + str(r1!))
 
     r2 = safe_div(5 0)
-    p("is_err: {r2.is_err()}")
-    p("err msg: {r2.error()}")
-    p("default: {r2.unwrap_or(-1)}")
+    p("is_err: " + str(r2.is_err()))
+    p("err msg: " + r2.error())
+    p("default: " + str(r2.unwrap_or(-1)))
 
     r3 = parse_positive("42")
-    p("parsed: {r3!}")
+    p("parsed: " + str(r3!))
 
     r4 = parse_positive("-5")
-    p("neg err: {r4.is_err()}")
+    p("neg err: " + str(r4.is_err()))
 
     mapped = safe_div(8 2).map(|x:I| I { x * 100 })
-    p("mapped: {mapped!}")
+    p("mapped: " + str(mapped!))
 
     chained = safe_div(20 4).and_then(|x:I| R<I> { safe_div(x 5) })
-    p("chained: {chained!}")
+    p("chained: " + str(chained!))
 
     m = M()
     m.set("x" 7)
     o1 = lookup(m "x")
-    p("found: {o1!}")
+    p("found: " + str(o1!))
 
     o2 = lookup(m "z")
-    p("missing default: {o2.unwrap_or(0)}")
+    p("missing default: " + str(o2.unwrap_or(0)))
 
     j = jp("{\"name\":\"sans\",\"version\":8}")!
     jname = j.get("name").get_string()
     jver = j.get("version").get_int()
-    p("json name: {jname}")
-    p("json version: {jver}")
+    p("json name: " + jname)
+    p("json version: " + str(jver))
 
     0
 }

@@ -26,6 +26,6 @@ main() I {
     h5.join()
     final = m.lock()
     m.unlock(final)
-    p("counter after 5 increments: {final}")
+    p("counter after 5 increments: " + str(final))
     0
 }

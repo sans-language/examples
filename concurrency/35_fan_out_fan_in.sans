@@ -25,6 +25,6 @@ main() I {
     h4.join()
     h5.join()
     h6.join()
-    p("sum of cubes 1..6 = {results}")
+    p("sum of cubes 1..6 = " + str(results))
     0
 }

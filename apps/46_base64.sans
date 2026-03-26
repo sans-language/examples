@@ -32,7 +32,7 @@ main() I {
   words = ["Hello" "Sans" "Base64" "test"]
   words.each(|w:S| I {
     enc = encode(w)
-    p("{w} -> {enc}")
+    p(w + " -> " + enc)
     0
   })
   0

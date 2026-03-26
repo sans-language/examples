@@ -49,12 +49,13 @@ main() I {
   twl = total_word_len(text)
   avg = words > 0 ? twl / words : 0
   common = most_common(text)
-  p("Text: \"{text}\"")
-  p("Characters: {str(chars)}")
-  p("Words: {str(words)}")
-  p("Lines (approx): {str(lines)}")
-  p("Avg word length: {str(avg)}")
-  p("Most common word: {common}")
-  p("Unique first chars: {str(text[0:1].upper)}")
+  firstchar = text[0:1].upper
+  p("Text: \"" + text + "\"")
+  p("Characters: " + str(chars))
+  p("Words: " + str(words))
+  p("Lines (approx): " + str(lines))
+  p("Avg word length: " + str(avg))
+  p("Most common word: " + common)
+  p("Unique first chars: " + str(firstchar))
   0
 }

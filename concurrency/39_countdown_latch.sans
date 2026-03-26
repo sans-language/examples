@@ -1,6 +1,6 @@
 // N threads signal completion, main waits for all
 task(id:I done Sender<I>) I {
-    p("task {id} complete")
+    p("task " + str(id) + " complete")
     done.send(id)
     0
 }
@@ -18,7 +18,7 @@ main() I {
     while count < n {
         id = done_rx.recv()
         count += 1
-        p("latch: {count}/{n} done (task {id})")
+        p("latch: " + str(count) + "/" + str(n) + " done (task " + str(id) + ")")
     }
     h1.join()
     h2.join()
@@ -26,6 +26,6 @@ main() I {
     h4.join()
     h5.join()
     h6.join()
-    p("all {n} tasks finished")
+    p("all " + str(n) + " tasks finished")
     0
 }

@@ -13,7 +13,8 @@ main() I {
     b = rx.recv()
     c = rx.recv()
     h.join()
-    p("received: {a}, {b}, {c}")
-    p("sum: {a + b + c}")
+    p("received: " + str(a) + ", " + str(b) + ", " + str(c))
+    abc = a + b + c
+    p("sum: " + str(abc))
     0
 }

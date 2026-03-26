@@ -4,7 +4,7 @@ double(n:I) I = n * 2
 add(a:I b:I) I = a + b
 
 greet(name:S) I {
-    p("Hello, {name}!")
+    p("Hello, " + name + "!")
     0
 }
 

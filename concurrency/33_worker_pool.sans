@@ -1,7 +1,7 @@
 // Multiple worker threads processing from a shared result channel
 worker(id:I tx Sender<I>) I {
     result = id * id
-    p("worker {id} computed {result}")
+    p("worker " + str(id) + " computed " + str(result))
     tx.send(result)
     0
 }
@@ -23,6 +23,6 @@ main() I {
     h2.join()
     h3.join()
     h4.join()
-    p("sum of squares: {total}")
+    p("sum of squares: " + str(total))
     0
 }

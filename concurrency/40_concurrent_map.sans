@@ -30,6 +30,6 @@ main() I {
     h6.join()
     h7.join()
     h8.join()
-    p("concurrent map results summed: {total}")
+    p("concurrent map results summed: " + str(total))
     0
 }
