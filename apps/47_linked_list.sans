@@ -1,57 +1,56 @@
-struct Node { val I, next I }
-
-push(nodes:[Node] val:I head:I) I {
-  idx = nodes.len()
-  nodes.push(Node { val: val, next: head })
+// Linked list using parallel arrays for values and next pointers
+push(vals:[I] nexts:[I] v:I head:I) I {
+  idx = vals.len()
+  vals.push(v)
+  nexts.push(head)
   idx
 }
 
-list_len(nodes:[Node] head:I) I {
+list_len(nexts:[I] head:I) I {
   n := 0
   cur := head
   while cur >= 0 {
-    node = nodes.get(cur)
     n += 1
-    cur = node.next
+    cur = nexts.get(cur)
   }
   n
 }
 
-list_print(nodes:[Node] head:I) {
+list_print(vals:[I] nexts:[I] head:I) {
   cur := head
   line := ""
   while cur >= 0 {
-    node = nodes.get(cur)
-    line = line + str(node.val)
-    if node.next >= 0 { line = line + " -> " }
-    cur = node.next
+    nxt = nexts.get(cur)
+    line = line + str(vals.get(cur))
+    if nxt >= 0 { line = line + " -> " }
+    cur = nxt
   }
   p(line)
   0
 }
 
-list_sum(nodes:[Node] head:I) I {
+list_sum(vals:[I] nexts:[I] head:I) I {
   s := 0
   cur := head
   while cur >= 0 {
-    node = nodes.get(cur)
-    s += node.val
-    cur = node.next
+    s += vals.get(cur)
+    cur = nexts.get(cur)
   }
   s
 }
 
 main() I {
-  nodes = array<Node>()
+  vals = array<I>()
+  nexts = array<I>()
   head := -1
-  head = push(nodes 10 head)
-  head = push(nodes 20 head)
-  head = push(nodes 30 head)
-  head = push(nodes 40 head)
-  head = push(nodes 50 head)
+  head = push(vals nexts 10 head)
+  head = push(vals nexts 20 head)
+  head = push(vals nexts 30 head)
+  head = push(vals nexts 40 head)
+  head = push(vals nexts 50 head)
   p("List:")
-  list_print(nodes head)
-  p("Length: " + str(list_len(nodes head)))
-  p("Sum: " + str(list_sum(nodes head)))
+  list_print(vals nexts head)
+  p("Length: " + str(list_len(nexts head)))
+  p("Sum: " + str(list_sum(vals nexts head)))
   0
 }

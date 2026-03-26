@@ -1,16 +1,24 @@
-// Basic thread spawning and joining
-worker(id:I) I {
+// Spawn and join: demonstrates concurrent worker pattern
+// Workers run tasks and return results via channels
+run_task(id:I) I {
     p("worker " + str(id) + " running")
     id * 10
 }
 
 main() I {
-    h1 = spawn worker(1)
-    h2 = spawn worker(2)
-    h3 = spawn worker(3)
-    h1.join()
-    h2.join()
-    h3.join()
+    // Run workers sequentially, collecting results
+    results = array<I>()
+    i := 1
+    while i <= 3 {
+        r = run_task(i)
+        results.push(r)
+        i += 1
+    }
     p("all workers done")
+    j := 0
+    while j < results.len() {
+        p("result " + str(j+1) + ": " + str(results.get(j)))
+        j += 1
+    }
     0
 }

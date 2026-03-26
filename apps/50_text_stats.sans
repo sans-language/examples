@@ -3,7 +3,12 @@ count_chars(s:S) I = s.len()
 count_words(s:S) I {
   words = s.split(" ")
   n := 0
-  words.each(|w:S| I { if w.trim.len() > 0 { n += 1 }; 0 })
+  i := 0
+  while i < words.len() {
+    w = words.get(i)
+    if w.trim().len() > 0 { n += 1 }
+    i += 1
+  }
   n
 }
 
@@ -12,50 +17,50 @@ count_lines(s:S) I = s.split("\n").len()
 total_word_len(s:S) I {
   words = s.split(" ")
   total := 0
-  words.each(|w:S| I {
-    tw = w.trim
+  i := 0
+  while i < words.len() {
+    tw = words.get(i).trim()
     if tw.len() > 0 { total += tw.len() }
-    0
-  })
+    i += 1
+  }
   total
 }
 
 most_common(s:S) S {
   words = s.split(" ")
   freq = M<S I>()
-  words.each(|w:S| I {
-    tw = w.trim.lower
+  i := 0
+  while i < words.len() {
+    tw = words.get(i).trim().lower()
     if tw.len() > 0 {
       freq.set(tw freq.get(tw).unwrap_or(0) + 1)
     }
-    0
-  })
+    i += 1
+  }
   best := ""
   best_n := 0
   keys = freq.keys()
-  keys.each(|k:S| I {
+  j := 0
+  while j < keys.len() {
+    k = keys.get(j)
     n = freq.get(k)!
     if n > best_n { best_n = n; best = k }
-    0
-  })
+    j += 1
+  }
   best
 }
 
 main() I {
   text = "the quick brown fox jumps over the lazy dog the fox"
-  lines = 3
   chars = count_chars(text)
   words = count_words(text)
   twl = total_word_len(text)
   avg = words > 0 ? twl / words : 0
   common = most_common(text)
-  firstchar = text[0:1].upper
   p("Text: \"" + text + "\"")
   p("Characters: " + str(chars))
   p("Words: " + str(words))
-  p("Lines (approx): " + str(lines))
   p("Avg word length: " + str(avg))
   p("Most common word: " + common)
-  p("Unique first chars: " + str(firstchar))
   0
 }

@@ -1,48 +1,49 @@
-struct Todo {
-  id I,
-  text S,
-  done B,
+// Todo list using parallel arrays (ids, texts, done flags)
+add(ids:[I] texts:[S] flags:[B] id:I text:S) {
+  ids.push(id)
+  texts.push(text)
+  flags.push(false)
+  0
 }
 
-add(todos:[Todo] id:I text:S) {
-  todos.push(Todo { id: id, text: text, done: false })
-}
-
-complete(todos:[Todo] id:I) {
+complete(ids:[I] flags:[B] id:I) {
   i := 0
-  while i < todos.len() {
-    t = todos.get(i)
-    if t.id == id { todos.set(i Todo { id: t.id, text: t.text, done: true }) }
+  while i < ids.len() {
+    if ids.get(i) == id { flags.set(i true) }
     i += 1
   }
   0
 }
 
-list(todos:[Todo] filter:S) {
+list(ids:[I] texts:[S] flags:[B] filter:S) {
   i := 0
-  while i < todos.len() {
-    t = todos.get(i)
-    status = t.done ? "[x]" : "[ ]"
-    show = filter == "all" ? true : filter == "done" ? t.done : !t.done
-    if show { p(status + " #" + str(t.id) + ": " + t.text) }
+  while i < ids.len() {
+    id = ids.get(i)
+    text = texts.get(i)
+    is_done = flags.get(i)
+    status = is_done ? "[x]" : "[ ]"
+    show = filter == "all" ? true : filter == "done" ? is_done : !is_done
+    if show { p(status + " #" + str(id) + ": " + text) }
     i += 1
   }
   0
 }
 
 main() I {
-  todos = array<Todo>()
-  add(todos 1 "Buy groceries")
-  add(todos 2 "Write Sans code")
-  add(todos 3 "Read a book")
-  add(todos 4 "Go for a walk")
-  complete(todos 1)
-  complete(todos 3)
+  ids = array<I>()
+  texts = array<S>()
+  flags = array<B>()
+  add(ids texts flags 1 "Buy groceries")
+  add(ids texts flags 2 "Write Sans code")
+  add(ids texts flags 3 "Read a book")
+  add(ids texts flags 4 "Go for a walk")
+  complete(ids flags 1)
+  complete(ids flags 3)
   p("=== All todos ===")
-  list(todos "all")
+  list(ids texts flags "all")
   p("=== Pending ===")
-  list(todos "pending")
+  list(ids texts flags "pending")
   p("=== Done ===")
-  list(todos "done")
+  list(ids texts flags "done")
   0
 }

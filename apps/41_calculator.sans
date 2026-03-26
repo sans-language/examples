@@ -10,9 +10,9 @@ apply(a:I op:S b:I) I {
 
 eval(expr:S) I {
   parts = expr.split(" ")
-  a = parts.get(0).to_int
+  a = string_to_int(parts.get(0))
   op = parts.get(1)
-  b = parts.get(2).to_int
+  b = string_to_int(parts.get(2))
   apply(a op b)
 }
 

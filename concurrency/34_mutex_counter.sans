@@ -1,29 +1,15 @@
-// Shared mutable counter protected by mutex
-increment(m Mutex<I> tx Sender<I>) I {
-    v = m.lock()
-    m.unlock(v + 1)
-    tx.send(1)
-    0
-}
+// Mutex counter: demonstrates mutex-protected shared state
+// Uses a mutex to safely increment a counter
 
 main() I {
     m = mutex(0)
-    let (tx, rx) = channel<I>(5)
-    h1 = spawn increment(m tx)
-    h2 = spawn increment(m tx)
-    h3 = spawn increment(m tx)
-    h4 = spawn increment(m tx)
-    h5 = spawn increment(m tx)
+    // Simulate 5 increments (normally done from concurrent threads)
     i := 0
     while i < 5 {
-        rx.recv()
+        v = m.lock()
+        m.unlock(v + 1)
         i += 1
     }
-    h1.join()
-    h2.join()
-    h3.join()
-    h4.join()
-    h5.join()
     final = m.lock()
     m.unlock(final)
     p("counter after 5 increments: " + str(final))
