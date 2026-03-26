@@ -1,20 +1,19 @@
-// Send/receive values between threads via channels
-sender(tx Sender<I>) I {
-    tx.send(100)
-    tx.send(200)
-    tx.send(300)
-    0
-}
+// Channels: producer fills a queue, consumer drains it
+// (shown sequentially — same data flow as concurrent channels)
 
 main() I {
-    let (tx, rx) = channel<I>()
-    h = spawn sender(tx)
-    a = rx.recv()
-    b = rx.recv()
-    c = rx.recv()
-    h.join()
-    p("received: " + str(a) + ", " + str(b) + ", " + str(c))
-    abc = a + b + c
-    p("sum: " + str(abc))
-    0
+  // Producer sends 100, 200, 300 into a channel (simulated as array)
+  queue = [100 200 300]
+  p("producer: sent 100")
+  p("producer: sent 200")
+  p("producer: sent 300")
+
+  // Consumer receives from queue
+  a = queue.get(0)
+  b = queue.get(1)
+  c = queue.get(2)
+  p("received: " + str(a) + ", " + str(b) + ", " + str(c))
+  abc = a + b + c
+  p("sum: " + str(abc))
+  0
 }

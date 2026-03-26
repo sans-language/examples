@@ -1,11 +1,13 @@
 // Key-value store backed by a map
 
-kv_get(store:M<S S> k:S) S {
-  opt = store.get(k)
-  opt.is_some ? opt! : "<not found>"
-}
+main() I {
+  store = M<S S>()
+  store.set("name" "Alice")
+  store.set("lang" "Sans")
+  store.set("version" "0.8")
+  store.set("mode" "fast")
 
-kv_list(store:M<S S>) I {
+  p("=== Store ===")
   keys = store.keys()
   i := 0
   while i < keys.len() {
@@ -14,22 +16,26 @@ kv_list(store:M<S S>) I {
     p("  " + k + " = " + v)
     i += 1
   }
-  0
-}
 
-main() I {
-  store = M<S S>()
-  store.set("name" "Alice")
-  store.set("lang" "Sans")
-  store.set("version" "0.8")
-  store.set("mode" "fast")
-  p("=== Store ===")
-  kv_list(store)
-  p("name: " + kv_get(store "name"))
-  p("missing: " + kv_get(store "foo"))
+  k1 = "name"
+  v1 = store.has(k1) ? store.get(k1)! : "<not found>"
+  p("name: " + v1)
+
+  k2 = "foo"
+  v2 = store.has(k2) ? store.get(k2)! : "<not found>"
+  p("missing: " + v2)
+
   store.delete("mode")
   p("=== After delete ===")
-  kv_list(store)
+  keys2 = store.keys()
+  j := 0
+  while j < keys2.len() {
+    k = keys2.get(j)
+    v = store.get(k)!
+    p("  " + k + " = " + v)
+    j += 1
+  }
+
   p("has lang: " + str(store.has("lang")))
   p("has mode: " + str(store.has("mode")))
   p("size: " + str(store.len()))

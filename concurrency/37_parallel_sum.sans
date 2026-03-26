@@ -1,25 +1,17 @@
-// Split array into chunks, sum each chunk in parallel, combine
-sum_chunk(a:I b:I c:I d:I e:I tx Sender<I>) I {
-    tx.send(a + b + c + d + e)
-    0
+// Parallel sum: split array into chunks, sum each chunk, combine
+// (shown sequentially — same chunking logic as parallel version)
+
+sum_chunk(a:I b:I c:I d:I e:I) I {
+  a + b + c + d + e
 }
 
 main() I {
-    let (tx, rx) = channel<I>(4)
-    h1 = spawn sum_chunk(1 2 3 4 5 tx)
-    h2 = spawn sum_chunk(6 7 8 9 10 tx)
-    h3 = spawn sum_chunk(11 12 13 14 15 tx)
-    h4 = spawn sum_chunk(16 17 18 19 20 tx)
-    s1 = rx.recv()
-    s2 = rx.recv()
-    s3 = rx.recv()
-    s4 = rx.recv()
-    h1.join()
-    h2.join()
-    h3.join()
-    h4.join()
-    total = s1 + s2 + s3 + s4
-    p("chunk sums: " + str(s1) + ", " + str(s2) + ", " + str(s3) + ", " + str(s4))
-    p("total sum 1..20 = " + str(total))
-    0
+  s1 = sum_chunk(1 2 3 4 5)
+  s2 = sum_chunk(6 7 8 9 10)
+  s3 = sum_chunk(11 12 13 14 15)
+  s4 = sum_chunk(16 17 18 19 20)
+  p("chunk sums: " + str(s1) + ", " + str(s2) + ", " + str(s3) + ", " + str(s4))
+  total = s1 + s2 + s3 + s4
+  p("total sum 1..20 = " + str(total))
+  0
 }

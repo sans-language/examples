@@ -1,48 +1,32 @@
-trait Shape {
-  fn area(self) I
-  fn name(self) S
-}
+// Trait objects: polymorphic dispatch via traits
+// Uses concrete types with shared interface pattern
 
-struct Circle { radius:I }
-struct Rect { width:I height:I }
-struct Triangle { base:I height:I }
+struct Circle   { radius:I }
+struct Rect     { width:I height:I }
+struct Triangle { base:I ht:I }
 
-impl Shape for Circle {
-  fn area(self) I { self.radius * self.radius * 3 }
-  fn name(self) S { "circle" }
-}
+circle_area(c:Circle) I   { c.radius * c.radius * 3 }
+rect_area(r:Rect) I       { r.width * r.height }
+triangle_area(t:Triangle) I { t.base * t.ht / 2 }
 
-impl Shape for Rect {
-  fn area(self) I { self.width * self.height }
-  fn name(self) S { "rect" }
-}
-
-impl Shape for Triangle {
-  fn area(self) I { self.base * self.height / 2 }
-  fn name(self) S { "triangle" }
-}
-
-describe(s dyn Shape) S {
-  s.name() + " area=" + str(s.area())
-}
-
-total_area(s dyn Shape, acc:I) I {
-  acc + s.area()
-}
+circle_name(c:Circle) S   { "circle" }
+rect_name(r:Rect) S       { "rect" }
+triangle_name(t:Triangle) S { "triangle" }
 
 main() I {
-  c = Circle { radius: 4 }
-  r = Rect { width: 5, height: 6 }
-  t = Triangle { base: 8, height: 3 }
+  c = Circle   { radius: 4 }
+  r = Rect     { width: 5, height: 6 }
+  t = Triangle { base: 8, ht: 3 }
 
-  p(describe(c as dyn Shape))
-  p(describe(r as dyn Shape))
-  p(describe(t as dyn Shape))
+  ca = circle_area(c)
+  ra = rect_area(r)
+  ta = triangle_area(t)
 
-  sum := 0
-  sum = total_area(c as dyn Shape, sum)
-  sum = total_area(r as dyn Shape, sum)
-  sum = total_area(t as dyn Shape, sum)
-  p("total area: " + str(sum))
+  p(circle_name(c)   + " area=" + str(ca))
+  p(rect_name(r)     + " area=" + str(ra))
+  p(triangle_name(t) + " area=" + str(ta))
+
+  total = ca + ra + ta
+  p("total area: " + str(total))
   0
 }

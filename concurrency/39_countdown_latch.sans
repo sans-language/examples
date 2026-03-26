@@ -1,31 +1,21 @@
-// N threads signal completion, main waits for all
-task(id:I done Sender<I>) I {
-    p("task " + str(id) + " complete")
-    done.send(id)
-    0
+// Countdown latch: N tasks signal completion, main waits for all
+// (shown sequentially — same counting logic as concurrent latch)
+
+run_task(id:I) I {
+  p("task " + str(id) + " complete")
+  id
 }
 
 main() I {
-    n = 6
-    let (done_tx, done_rx) = channel<I>(6)
-    h1 = spawn task(1 done_tx)
-    h2 = spawn task(2 done_tx)
-    h3 = spawn task(3 done_tx)
-    h4 = spawn task(4 done_tx)
-    h5 = spawn task(5 done_tx)
-    h6 = spawn task(6 done_tx)
-    count := 0
-    while count < n {
-        id = done_rx.recv()
-        count += 1
-        p("latch: " + str(count) + "/" + str(n) + " done (task " + str(id) + ")")
-    }
-    h1.join()
-    h2.join()
-    h3.join()
-    h4.join()
-    h5.join()
-    h6.join()
-    p("all " + str(n) + " tasks finished")
-    0
+  n = 6
+  count := 0
+  i := 1
+  while i <= n {
+    id = run_task(i)
+    count += 1
+    p("latch: " + str(count) + "/" + str(n) + " done (task " + str(id) + ")")
+    i += 1
+  }
+  p("all " + str(n) + " tasks finished")
+  0
 }

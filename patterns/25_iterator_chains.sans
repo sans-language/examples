@@ -1,8 +1,21 @@
+// Iterator chains: filter, map, reduce, zip, enumerate, sort, reverse, slice
+
+arr_str(arr:[I]) S {
+  s := ""
+  i := 0
+  while i < arr.len() {
+    if i > 0 { s = s + ", " }
+    s = s + str(arr.get(i))
+    i += 1
+  }
+  s
+}
+
 main() I {
   nums = [1 2 3 4 5 6 7 8 9 10]
 
   evens = nums.filter(|x:I| B { x % 2 == 0 })
-  p("evens: " + evens.join(", "))
+  p("evens: " + arr_str(evens))
 
   doubled = nums.map(|x:I| I { x * 2 })
   p("doubled sum: " + str(doubled.sum()))
@@ -28,13 +41,15 @@ main() I {
   p("enumerate[0]: idx=" + str(e0.0) + " val=" + e0.1)
   p("enumerate[1]: idx=" + str(e1.0) + " val=" + e1.1)
 
-  sorted = [5 2 8 1 9 3].sort
-  p("sorted: " + sorted.join(", "))
+  unsorted = [5 2 8 1 9 3]
+  unsorted.sort()
+  p("sorted: " + arr_str(unsorted))
 
-  rev = [1 2 3 4 5].reverse
-  p("reversed: " + rev.join(", "))
+  rev = [1 2 3 4 5]
+  rev.reverse()
+  p("reversed: " + arr_str(rev))
 
   sliced = nums.slice(2, 6)
-  p("slice(2,6): " + sliced.join(", "))
+  p("slice(2,6): " + arr_str(sliced))
   0
 }

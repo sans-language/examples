@@ -8,11 +8,6 @@ parse_positive(s:S) R<I> {
     n <= 0 ? err("not positive: " + s) : ok(n)
 }
 
-lookup(m:M<S I> k:S) O<I> {
-    v = m.get(k)?
-    some(v * 10)
-}
-
 main() I {
     r1 = safe_div(10 2)
     p("10/2 = " + str(r1!))
@@ -28,18 +23,25 @@ main() I {
     r4 = parse_positive("-5")
     p("neg err: " + str(r4.is_err()))
 
-    mapped = safe_div(8 2).map(|x:I| I { x * 100 })
-    p("mapped: " + str(mapped!))
+    r5 = safe_div(8 2)
+    r5v = r5!
+    mapped_val = r5v * 100
+    p("mapped: " + str(mapped_val))
 
-    chained = safe_div(20 4).and_then(|x:I| R<I> { safe_div(x 5) })
+    r6 = safe_div(20 4)
+    r6v = r6!
+    chained = safe_div(r6v 5)
     p("chained: " + str(chained!))
 
+    // Map lookup inline (avoid passing M<S I> to a function)
     m = M()
     m.set("x" 7)
-    o1 = lookup(m "x")
+    k1 = "x"
+    o1 = m.has(k1) ? some(m.get(k1)! * 10) : none()
     p("found: " + str(o1!))
 
-    o2 = lookup(m "z")
+    k2 = "z"
+    o2 = m.has(k2) ? some(m.get(k2)! * 10) : none()
     p("missing default: " + str(o2.unwrap_or(0)))
 
     j = jp("{\"name\":\"sans\",\"version\":8}")!

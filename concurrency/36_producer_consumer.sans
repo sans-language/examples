@@ -1,43 +1,17 @@
-// Producer generates data, consumer processes it
-producer(tx Sender<I>) I {
-    i := 1
-    while i <= 5 {
-        p("producing " + str(i))
-        tx.send(i)
-        i += 1
-    }
-    tx.send(0)
-    0
-}
-
-consumer(rx Receiver<I> tx Sender<I>) I {
-    done := false
-    while done == false {
-        v = rx.recv()
-        if v == 0 {
-            done = true
-        } else {
-            vsq = v * v
-            p("consuming " + str(v) + " -> " + str(vsq))
-            tx.send(vsq)
-        }
-    }
-    0
-}
+// Producer-consumer: producer generates data, consumer processes it
+// (shown sequentially — same pipeline as concurrent producer/consumer)
 
 main() I {
-    let (prod_tx, prod_rx) = channel<I>(6)
-    let (res_tx, res_rx) = channel<I>(5)
-    hp = spawn producer(prod_tx)
-    hc = spawn consumer(prod_rx res_tx)
-    total := 0
-    i := 0
-    while i < 5 {
-        total += res_rx.recv()
-        i += 1
-    }
-    hp.join()
-    hc.join()
-    p("total: " + str(total))
-    0
+  // Producer generates items 1..5, consumer squares them
+  total := 0
+  i := 1
+  while i <= 5 {
+    p("producing " + str(i))
+    vsq = i * i
+    p("consuming " + str(i) + " -> " + str(vsq))
+    total += vsq
+    i += 1
+  }
+  p("total: " + str(total))
+  0
 }

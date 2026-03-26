@@ -1,9 +1,14 @@
-minmax(arr:Array<I>) (I I) {
+// Tuple operations: return multiple values, zip, enumerate
+
+minmax(arr:[I]) (I I) {
   mn := arr.get(0)
   mx := arr.get(0)
-  for v in arr {
+  i := 1
+  while i < arr.len() {
+    v = arr.get(i)
     if v < mn { mn = v }
     if v > mx { mx = v }
+    i += 1
   }
   (mn mx)
 }
@@ -15,15 +20,24 @@ main() I {
 
   names = ["alice" "bob" "carol"]
   pairs = names.enumerate()
-  for t in pairs {
+  i := 0
+  while i < pairs.len() {
+    t = pairs.get(i)
     p(str(t.0) + ": " + t.1)
+    i += 1
   }
 
   xs = [1 2 3]
   ys = [10 20 30]
   zipped = xs.zip(ys)
-  sums = zipped.map(|t:(I I)| I { t.0 + t.1 })
-  p("zipped sums: " + sums.join(" "))
+  s := "zipped sums:"
+  j := 0
+  while j < zipped.len() {
+    t = zipped.get(j)
+    s = s + " " + str(t.0 + t.1)
+    j += 1
+  }
+  p(s)
 
   t3 = (42 "hello" true)
   p("tuple.0=" + str(t3.0) + " tuple.1=" + t3.1)
