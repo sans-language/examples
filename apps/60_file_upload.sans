@@ -1,0 +1,27 @@
+// File upload server — run with: sans run 60_file_upload.sans
+// Test: curl -F "avatar=@photo.jpg" http://localhost:8082/upload
+
+upload_form(req:I) I {
+  html = "<html><body><h1>Upload</h1><form method=post action=/upload enctype=multipart/form-data><input type=file name=avatar><button>Upload</button></form></body></html>"
+  req.respond(200 html "text/html")
+}
+
+upload_handler(req:I) I {
+  fu = req.file("avatar")
+  if fu == 0 {
+    return req.rj(400 "{\"error\":\"no file\"}")
+  }
+  fname = load64(fu + 8)
+  fsize = load64(fu + 32)
+  p("uploaded: " + fname + " (" + str(fsize) + " bytes)")
+  req.rj(200 "{\"filename\":\"" + fname + "\",\"size\":" + str(fsize) + "}")
+}
+
+main() I {
+  r = router()
+  rget(r "/" fptr("upload_form"))
+  rpost(r "/upload" fptr("upload_handler"))
+  p("File upload on :8082")
+  serve(8082 |req| handle(r req))
+  0
+}
