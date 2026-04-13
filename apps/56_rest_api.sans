@@ -1,91 +1,93 @@
-// REST API demo: GET /items and POST /items
-// serve() blocks forever; route logic is demonstrated with simulated requests
+// REST API with router — run with: sans run 56_rest_api.sans
 
-// Return a single item as a JSON string
-item_json(nid:I nm:S qty:I) S {
-  obj = jo()
-  obj.set("id"   ji(nid))
-  obj.set("name" js(nm))
-  obj.set("qty"  ji(qty))
-  jfy(obj)
+// In-memory store
+g items = 0
+g next_id = 1
+
+init_store() I {
+  items = array<I>()
+  add_item("Widget" 42)
+  add_item("Gadget" 7)
+  0
 }
 
-// Return all items as a JSON array string
-items_json(ids:[I] nms:[S] qtys:[I]) S {
-  out := "["
+add_item(name:S qty:I) I {
+  obj = jo()
+  obj.set("id" ji(next_id))
+  obj.set("name" js(name))
+  obj.set("qty" ji(qty))
+  items.push(obj)
+  next_id += 1
+  obj
+}
+
+// GET /items — list all
+list_items(req:I) I {
+  arr = jo_array()
   i := 0
-  while i < ids.len() {
-    if i > 0 { out = out + "," }
-    out = out + item_json(ids.get(i) nms.get(i) qtys.get(i))
+  while i < items.len() {
+    arr.push(items.get(i))
     i += 1
   }
-  out + "]"
+  req.rj(200 jfy(arr))
 }
 
-handle_get(ids:[I] nms:[S] qtys:[I]) I {
-  body = items_json(ids nms qtys)
-  p("GET /items 200: " + body)
-  200
+// GET /items/:id — get one
+get_item(req:I) I {
+  id = param(req "id")
+  id_n = id.to_int()
+  i := 0
+  while i < items.len() {
+    item = items.get(i)
+    if item.get("id").get_int() == id_n {
+      return req.rj(200 jfy(item))
+    }
+    i += 1
+  }
+  req.rj(404 "{\"error\":\"not found\"}")
 }
 
-handle_post(ids:[I] nms:[S] qtys:[I] raw:S) I {
-  parsed = jp(raw)
-  if parsed.is_err {
-    p("POST /items 400: bad JSON")
-    return 400
-  }
-  doc  = parsed!
-  nj   = doc.get("name")
-  qj   = doc.get("qty")
-  nm   = nj.get_string()
-  qty  = qj.get_int()
-  nid  = ids.len() + 1
-  ids.push(nid)
-  nms.push(nm)
-  qtys.push(qty)
-  resp = item_json(nid nm qty)
-  p("POST /items 201: " + resp)
-  201
+// POST /items — create
+create_item(req:I) I {
+  body = req.body()
+  doc = jp(body)!
+  name = doc.get("name").get_string()
+  qty = doc.get("qty").get_int()
+  item = add_item(name qty)
+  req.rj(201 jfy(item))
 }
 
-route(ids:[I] nms:[S] qtys:[I] method:S path:S body:S) I {
-  if method == "GET" && path == "/items" {
-    return handle_get(ids nms qtys)
+// DELETE /items/:id — delete
+delete_item(req:I) I {
+  id = param(req "id")
+  id_n = id.to_int()
+  i := 0
+  while i < items.len() {
+    item = items.get(i)
+    if item.get("id").get_int() == id_n {
+      items.remove(i)
+      return req.rj(200 "{\"deleted\":true}")
+    }
+    i += 1
   }
-  if method == "POST" && path == "/items" {
-    return handle_post(ids nms qtys body)
-  }
-  p("404: " + method + " " + path)
-  404
+  req.rj(404 "{\"error\":\"not found\"}")
 }
+
+not_found(req:I) I = req.rj(404 "{\"error\":\"not found\"}")
 
 main() I {
-  p("=== REST API Demo ===")
-  p("Routes: GET /items  POST /items")
-  p("")
-
-  ids  = array<I>()
-  nms  = array<S>()
-  qtys = array<I>()
-  ids.push(1); nms.push("Widget"); qtys.push(42)
-  ids.push(2); nms.push("Gadget"); qtys.push(7)
-
-  p("--- GET /items ---")
-  route(ids nms qtys "GET" "/items" "")
-
-  p("")
-  p("--- POST /items (name:Doohickey,qty:3) ---")
-  route(ids nms qtys "POST" "/items" "{\"name\":\"Doohickey\",\"qty\":3}")
-
-  p("")
-  p("--- GET /items (after create) ---")
-  route(ids nms qtys "GET" "/items" "")
-
-  p("")
-  p("--- GET /unknown ---")
-  route(ids nms qtys "GET" "/unknown" "")
-
-  p("")
-  p("To run a live server: serve(8080 fptr(\"handler\"))")
+  init_store()
+  r = router()
+  rget(r "/items" fptr("list_items"))
+  rget(r "/items/:id" fptr("get_item"))
+  rpost(r "/items" fptr("create_item"))
+  rdelete(r "/items/:id" fptr("delete_item"))
+  set_not_found(r fptr("not_found"))
+  p("REST API on :8080")
+  p("  GET    /items")
+  p("  GET    /items/:id")
+  p("  POST   /items")
+  p("  DELETE /items/:id")
+  serve(8080 |req| handle(r req))
   0
 }

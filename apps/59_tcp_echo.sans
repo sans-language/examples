@@ -1,0 +1,23 @@
+// TCP echo server — run with: sans run 59_tcp_echo.sans
+
+main() I {
+  listener = tcp_listen(9000)
+  p("TCP echo on :9000 (connect with: nc localhost 9000)")
+  // Accept one client for demo
+  stream = tcp_accept(listener)
+  p("client connected")
+  done := 0
+  while done == 0 {
+    data = tcp_read(stream 1024)
+    if slen(data) == 0 {
+      done = 1
+    } else {
+      p("recv: " + data)
+      tcp_write(stream data)
+    }
+  }
+  p("client disconnected")
+  tcp_close(stream)
+  tcp_close(listener)
+  0
+}

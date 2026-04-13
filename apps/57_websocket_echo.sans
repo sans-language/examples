@@ -1,91 +1,30 @@
-// WebSocket echo server concept
-// Real WS needs serve(); here we show the protocol logic with simulated messages
+// WebSocket echo server — run with: sans run 57_websocket_echo.sans
 
-// Simulate the echo loop for one client
-ws_echo_session(fd:I msgs:[S]) I {
-  p("  [ws] client connected fd=" + str(fd))
-  i := 0
-  while i < msgs.len() {
-    msg = msgs.get(i)
-    if msg == "" {
-      p("  [ws] client disconnected")
-      return 0
+handler(req:I) I {
+  if req.is_ws_upgrade() {
+    ws = req.upgrade_ws()
+    p("[ws] client connected")
+    done := 0
+    while done == 0 {
+      msg = ws_recv(ws)
+      if slen(msg) == 0 {
+        done = 1
+      } else {
+        p("[ws] echo: " + msg)
+        ws_send(ws msg)
+      }
     }
-    p("  [ws] recv: " + msg)
-    p("  [ws] send: " + msg)
-    i += 1
+    ws_close(ws)
+    p("[ws] client disconnected")
+  } else {
+    req.respond(200 "<html><body><h1>WebSocket Echo</h1><script>const ws=new WebSocket('ws://localhost:8081');ws.onopen=()=>{ws.send('hello');ws.send('world')};ws.onmessage=e=>document.body.innerHTML+='<p>'+e.data+'</p>'</script></body></html>" "text/html")
   }
-  p("  [ws] session ended")
-  0
-}
-
-// Simulate parsing an upgrade request
-parse_upgrade(req:S) B {
-  req.contains("Upgrade: websocket")
-}
-
-// Show what a real WS handler looks like
-show_handler_code() I {
-  p("Real handler for serve():")
-  p("  handler(req:HR) I {")
-  p("    if req.is_ws_upgrade {")
-  p("      ws = req.upgrade_ws")
-  p("      while 1 {")
-  p("        msg = ws_recv(ws)")
-  p("        if msg == \"\" return 0")
-  p("        ws_send(ws msg)")
-  p("      }")
-  p("      ws_close(ws)")
-  p("    } else {")
-  p("      req.respond(200 \"use WebSocket\")")
-  p("    }")
-  p("    0")
-  p("  }")
   0
 }
 
 main() I {
-  p("=== WebSocket Echo Server Demo ===")
-  p("")
-
-  p("Protocol flow:")
-  p("  1. Client sends HTTP Upgrade request")
-  p("  2. Server detects is_ws_upgrade and calls upgrade_ws")
-  p("  3. Echo loop: ws_recv -> ws_send until empty string (close)")
-  p("")
-
-  p("--- Simulating HTTP Upgrade Detection ---")
-  req1 = "GET /ws HTTP/1.1\nUpgrade: websocket\nConnection: Upgrade"
-  req2 = "GET /page HTTP/1.1\nAccept: text/html"
-  p("Request 1 is WS upgrade: " + str(parse_upgrade(req1)))
-  p("Request 2 is WS upgrade: " + str(parse_upgrade(req2)))
-  p("")
-
-  p("--- Simulating Echo Session (fd=5) ---")
-  msgs = array<S>()
-  msgs.push("hello")
-  msgs.push("world")
-  msgs.push("ping")
-  msgs.push("")
-  ws_echo_session(5 msgs)
-  p("")
-
-  p("--- Simulating Broadcast to 3 clients ---")
-  clients = array<I>()
-  clients.push(10)
-  clients.push(11)
-  clients.push(12)
-  bcast = "server: welcome"
-  i := 0
-  while i < clients.len() {
-    cfd = clients.get(i)
-    p("  ws_send(fd=" + str(cfd) + " msg=\"" + bcast + "\")")
-    i += 1
-  }
-  p("")
-
-  show_handler_code()
-  p("")
-  p("To run: serve(8080 fptr(\"handler\"))")
+  p("WebSocket echo on :8081")
+  p("Open http://localhost:8081 in browser")
+  serve(8081 fptr("handler"))
   0
 }
