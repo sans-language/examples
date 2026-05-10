@@ -1,5 +1,9 @@
 # Sans Examples
 
+> [!WARNING]
+> **Experimental — Alpha**
+> Sans is an experiment in using AI to build a language for AI. It is currently in an alpha state.
+
 55 complete, runnable Sans programs organized by category. Every example compiles and runs — no snippets.
 
 Try any example in the [Sans Playground](https://sans.dev/play) or run locally:
